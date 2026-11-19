@@ -1,7 +1,9 @@
 # Protocolo v2 — pré-registro
 
-**Status:** rascunho para revisão (2026-11-19). Ao aprovar, registrar o commit e
-não alterar `configs/v2.toml` antes de gerar os resultados de teste.
+**Status:** aprovado em 2026-11-19, antes de qualquer execução de teste do v2.
+O commit que contém esta linha é o registro; `configs/v2.toml` não deve ser
+alterado depois dele. O holdout prospectivo da seção 8 não faz parte da análise
+principal e fica pendente de decisão.
 Configuração executável: [`configs/v2.toml`](../configs/v2.toml).
 
 ## 1. Pergunta e hipóteses
