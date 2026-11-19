@@ -1,0 +1,68 @@
+# Protocolo v1 (reprodução). Mesmas datas, origens, grids e sementes do
+# experimento original (tag git v1-final). Serve como teste de regressão da
+# reorganização: o código novo deve reproduzir as previsões do v1.
+
+[experiment]
+name = "v1"
+results_dir = "results/v1"
+processed_dir = "data/processed"
+stations = { humaita = "15630000", manicore = "15700000", porto_velho = "15400000" }
+data_start = "1991-01-01"
+data_end = "2023-12-31"
+horizons = [7, 15, 30, 60, 90]
+max_horizon = 90
+origin_step_days = 7
+quantiles = []                     # v1 avaliou apenas previsão pontual
+selection_metric = "mae"           # MAE médio nos horizontes principais
+
+[selection]
+fit_end = "2015-12-31"             # ajuste dos candidatos: data_start..fit_end
+end = "2020-12-31"                 # alvos de validação até esta data
+
+[test]
+fit_ends = ["2020-12-31"]          # um único reajuste antes do teste
+end = "2023-12-31"
+
+[models.persistence]
+kind = "persistence"
+
+[models.seasonal_naive]
+kind = "seasonal_naive"
+
+[models.sarima]
+kind = "sarima"
+seasonal_period = 365
+max_iterations = 300
+optimizers = ["lbfgs", "powell"]
+candidates = [
+  { order = [1, 0, 0] }, { order = [2, 0, 0] }, { order = [1, 0, 1] },
+  { order = [1, 1, 0] }, { order = [2, 1, 0] }, { order = [1, 1, 1] },
+]
+
+[models.lstm]
+kind = "lstm"
+seeds = [17, 42, 123]
+loss = "mae"
+device = "cpu"
+threads = 4
+batch_size = 64
+max_epochs = 60
+patience = 8
+learning_rate = 0.001
+training_stride = 1
+candidates = [
+  { context_length = 90,  hidden_size = 32, layers = 1 },
+  { context_length = 90,  hidden_size = 64, layers = 1 },
+  { context_length = 365, hidden_size = 32, layers = 1 },
+  { context_length = 365, hidden_size = 64, layers = 1 },
+  { context_length = 730, hidden_size = 32, layers = 1 },
+  { context_length = 730, hidden_size = 64, layers = 1 },
+]
+
+[models.timesfm]
+kind = "timesfm"
+checkpoint = "google/timesfm-3.0-pytorch"
+revision = "43046b85ec22d584a13f8098c2ed39c889e129c2"   # commit resolvido no v1
+device = "cpu"
+batch_size = 8
+candidates = [{ context_length = 365 }, { context_length = 730 }, { context_length = 1460 }]

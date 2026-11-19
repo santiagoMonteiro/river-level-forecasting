@@ -1,0 +1,35 @@
+{
+  "humaita": {
+    "code": "15630000",
+    "days": 12053,
+    "originally_missing": 21,
+    "donor": 16,
+    "interpolated": 5,
+    "gaps": [
+      [
+        "2014-04-15",
+        "2014-04-30"
+      ],
+      [
+        "2014-05-12",
+        "2014-05-16"
+      ]
+    ]
+  },
+  "manicore": {
+    "code": "15700000",
+    "days": 12053,
+    "originally_missing": 0,
+    "donor": 0,
+    "interpolated": 0,
+    "gaps": []
+  },
+  "porto_velho": {
+    "code": "15400000",
+    "days": 12053,
+    "originally_missing": 0,
+    "donor": 0,
+    "interpolated": 0,
+    "gaps": []
+  }
+}

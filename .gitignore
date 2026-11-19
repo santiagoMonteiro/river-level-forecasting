@@ -1,7 +1,18 @@
+# Ambientes e caches
 venv/
+.venv/
+.venv-moirai/
 __pycache__/
+*.egg-info/
+.pytest_cache/
 .model_cache/
+
+# Resultados (regeneráveis; v1 original preservado em results/legacy_v1)
 experiments/
+results/
+
+# Sistema e build
 .DS_Store
 article/build/
+paper/build/
 output/
