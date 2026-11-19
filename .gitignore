@@ -1,3 +1,7 @@
 venv/
 __pycache__/
 .model_cache/
+experiments/
+.DS_Store
+article/build/
+output/

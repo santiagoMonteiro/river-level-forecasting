@@ -59,7 +59,7 @@
     {}
   ],
   "model_settings": {},
-  "model_code_sha256": "1bd476e5db7f4d2de627d7054fdec7635cdcc3973d798f61f4703b4a81580001",
+  "model_code_sha256": "1b0d78201c0393ffc359e93ea853d8a81a3f139544d534ea83c8f875dec4da76",
   "selected": {
     "humaita": {
       "configuration": {},
@@ -110,7 +110,7 @@
       }
     }
   },
-  "started_utc": "2026-11-09T22:05:30.273569+00:00",
-  "finished_utc": "2026-11-09T22:05:30.473077+00:00",
+  "started_utc": "2026-11-09T22:16:16.124597+00:00",
+  "finished_utc": "2026-11-09T22:16:16.367689+00:00",
   "predictions_sha256": "1053b7ad3a802d041d3be214868a27f47dad4132e722001e7fcb658af901c9fb"
 }

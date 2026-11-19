@@ -13,6 +13,10 @@ BOOTSTRAP_REPLICATES = 2000
 BOOTSTRAP_SEED = 2026
 # A block spans at least the overlapping 90-day forecast window.
 BLOCK_LENGTH_ORIGINS = int(np.ceil(cfg.MAX_HORIZON / cfg.ORIGIN_STEP_DAYS))
+GENERATE_FIGURES = True
+FIGURE_DPI = 300
+FIGURE_FORMATS = ("png", "svg")
+STAGE_UNIT_LABEL = "input units"  # Change only after confirming the source unit.
 
 
 def validate_predictions(frame, model, manifest, series_by_station, protocol_id):
@@ -124,14 +128,24 @@ def main():
     write_csv(destination / "metrics_by_seed.csv", by_seed)
     write_csv(destination / "metrics_summary.csv", summary)
     write_csv(destination / "timings.csv", pd.concat(timings, ignore_index=True))
+    figures = []
+    if GENERATE_FIGURES:
+        from comparison_plots import generate_comparison_plots
+        figures = generate_comparison_plots(summary, destination / "figures", dpi=FIGURE_DPI,
+                                             formats=FIGURE_FORMATS, stage_unit=STAGE_UNIT_LABEL)
     write_json(destination / "comparison_manifest.json",
                {"protocol_id": protocol_id, "protocol": protocol, "models": manifests,
+                "figures": {"files": [str(path.relative_to(destination)) for path in figures],
+                            "dpi": FIGURE_DPI, "stage_unit_label": STAGE_UNIT_LABEL,
+                            "plot_code_sha256": digest(cfg.PROJECT_DIR / "comparison_plots.py")},
                 "bootstrap": {"method": "paired circular moving blocks over origins",
                               "replicates": BOOTSTRAP_REPLICATES, "seed": BOOTSTRAP_SEED,
                               "block_length_origins": BLOCK_LENGTH_ORIGINS,
                               "coverage": 0.95, "multiple_comparisons_adjusted": False}})
     print(summary[summary["scope"] == "point"][["station", "model", "horizon", "mae_mean", "rmse_mean", "mae_skill_mean"]].to_string(index=False))
     print(f"Comparison saved to {destination}")
+    if figures:
+        print(f"Saved {len(figures)} figure files to {destination / 'figures'}")
 
 
 if __name__ == "__main__":

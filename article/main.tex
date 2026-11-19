@@ -1,0 +1,176 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\sfdefault}{lmss}
+\usepackage[utf8]{inputenc}
+\usepackage[english,brazilian]{babel}
+\usepackage{graphicx,booktabs,amsmath,url}
+\newcommand{\href}[2]{#2}
+\sloppy
+\title{TimesFM na previsão univariada de cota na Bacia do Rio Madeira: avaliação frente a modelos de referência}
+\author{Autoria omitida para avaliação}
+\address{}
+\renewcommand{\inst}[1]{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This study evaluates pretrained TimesFM 3.0 for univariate daily river-stage forecasting at three Madeira River stations, using only each station's history. Persistence, seasonal naive, a restricted annual SARIMA and locally trained LSTM networks serve as baselines. Daily records from 1991--2023 support chronological training, validation and testing, with horizons of 7, 15, 30, 60 and 90 days. TimesFM achieves the lowest mean absolute error (MAE) and root mean squared error (RMSE) in all 15 station--horizon combinations over the complete test period. Its MAE reduction against LSTM ranges from 3.7\% to 39.7\%. Annual results reveal changes in model ranking, and multiplicity-adjusted paired intervals favor TimesFM over LSTM in only two of 15 comparisons. These findings support its potential in this setting, while limiting claims of consistent superiority.
+\keywords{river-stage forecasting, deep learning, LSTM, TimesFM.}
+\end{abstract}
+\begin{resumo}
+Este estudo avalia o TimesFM 3.0 pré-treinado na previsão univariada diária de cota em três estações do rio Madeira, usando apenas o histórico de cada estação. Persistência, persistência sazonal, SARIMA anual restrito e LSTM local são referências. Séries de 1991--2023 subsidiam treinamento, validação e teste cronológicos, com horizontes de 7, 15, 30, 60 e 90 dias. No teste completo, o TimesFM apresenta os menores erro absoluto médio (MAE) e raiz do erro quadrático médio (RMSE) nas 15 combinações de estação e horizonte. A redução do MAE frente à LSTM varia de 3,7\% a 39,7\%. A ordenação varia entre anos, e os intervalos pareados com correção de multiplicidade favorecem o TimesFM sobre a LSTM em apenas duas de 15 comparações. Os resultados indicam potencial no cenário avaliado, com limites à afirmação de superioridade consistente.
+\palavraschave{previsão de cota, aprendizado profundo, LSTM, TimesFM.}
+\end{resumo}
+
+\section{Introdução}
+A variabilidade hidrológica da Amazônia afeta populações ribeirinhas, transporte fluvial e atividades dependentes da água. Cheias e secas extremas têm causas climáticas e impactos que variam espacialmente \cite{marengo2016}. Na Bacia do Rio Madeira, a cheia de 2014 ilustra essa exposição: chuvas excepcionais no sudoeste amazônico produziram vazões extraordinárias, inclusive em Porto Velho \cite{espinoza2014}. Antecipar o nível do rio pode apoiar o planejamento, embora previsões retrospectivas, isoladamente, não constituam um sistema operacional de alerta. O alvo deste estudo é a \textit{cota}, nível da água em relação à referência local da estação, distinto da vazão, que representa volume por unidade de tempo.
+
+A previsão hidrológica com redes recorrentes e aprendizado entre bacias avançou \cite{shen2018,kratzert2019,nearing2024}. Nesse contexto, interessa avaliar a acurácia alcançável usando somente o histórico de cota da própria estação. Essa estratégia dispensa previsão meteorológica e dados de outras estações, mas não representa explicitamente chuvas futuras, barragens ou propagação espacial. A restrição define um cenário controlado, não supõe que essas informações sejam irrelevantes.
+
+Modelos fundacionais tornam essa questão especialmente oportuna. TimesFM \cite{das2024}, Chronos \cite{ansari2024} e Moirai \cite{woo2024} reutilizam aprendizado obtido em conjuntos externos para prever novas séries. O interesse é verificar se essa transferência oferece benefício para a cota do Madeira sem ajustar pesos localmente. A literatura regional inclui previsão de vazão com LSTM e tributários \cite{silva2021}, mas esse problema difere de prever a cota de cada estação isoladamente. Na busca bibliográfica realizada para este estudo, não foram identificados trabalhos que avaliem especificamente o TimesFM na previsão univariada de cota na Bacia do Rio Madeira. A alegação de lacuna se restringe à literatura consultada.
+
+O objetivo é avaliar o TimesFM 3.0 \cite{jain2026} em Porto Velho, Humaitá e Manicoré, para antecedências de 7, 15, 30, 60 e 90 dias, comparando-o com persistência, persistência sazonal, SARIMA e LSTM. A pergunta central é: \textit{o TimesFM pré-treinado alcança ganhos de acurácia sobre referências estatísticas e uma rede recorrente local quando todos recebem somente o histórico da estação-alvo?} A contribuição é uma avaliação aplicada, com séries de 1991--2023, seleção cronológica, origens comuns e erros por estação, horizonte e ano de teste. Não se propõe nova arquitetura nem se presume que bons resultados em benchmarks gerais se transfiram automaticamente à bacia.
+
+\section{Fundamentação e trabalhos relacionados}
+\textbf{Previsão hidrológica e referências locais.} A rede \textit{Long Short-Term Memory} (LSTM) utiliza estados internos e mecanismos de controle para aprender dependências temporais \cite{hochreiter1997}. Sua aplicação à modelagem chuva--vazão \cite{kratzert2018} e ao aprendizado regional entre bacias \cite{kratzert2019} fundamenta seu uso como referência de aprendizado profundo. Shen \cite{shen2018} discute oportunidades e desafios dessas técnicas em recursos hídricos. Nearing et al.\ \cite{nearing2024} demonstram previsão de cheias em bacias sem medição, em um sistema que utiliza informação meteorológica e aprendizado em larga escala. Esses resultados motivam a investigação, mas não são diretamente comparáveis a cotas univariadas com antecedências de até 90 dias.
+
+No Madeira, Silva et al.\ \cite{silva2021} exploram um conjunto de LSTM para prever vazão com informações de tributários. O presente estudo altera simultaneamente o alvo, a disponibilidade de entradas e a origem do aprendizado: cota local, histórico univariado e TimesFM pré-treinado. Persistência, persistência sazonal e SARIMA fornecem referências de continuidade e sazonalidade, enquanto a LSTM representa o aprendizado não linear ajustado às séries locais \cite{hyndman2021}. Assim, a comparação investiga o valor do modelo fundacional dentro de uma tarefa comum; não pretende reproduzir os experimentos multivariados regionais.
+
+\textbf{Do Transformer aos modelos fundacionais.} O mecanismo de atenção do Transformer permite relacionar posições de uma sequência sem recorrência \cite{vaswani2017}. Em previsão temporal, o PatchTST evidencia o interesse de representar segmentos da série como unidades de entrada \cite{nie2023}. O TimesFM original combina segmentos temporais com uma arquitetura de decodificador pré-treinada para previsão \cite{das2024}. Chronos formula a previsão por quantização de valores e modelagem de tokens \cite{ansari2024}; Moirai explora treinamento universal com diferentes frequências e dimensionalidades \cite{woo2024}. Essas propostas sustentam a possibilidade de reutilizar padrões externos, mas não garantem desempenho hidrológico regional.
+
+Este trabalho focaliza a versão 3.0 do TimesFM, documentada por Jain e Sen \cite{jain2026}, distinguindo-a do modelo publicado em 2024. Apesar dos recursos multivariados dessa versão, somente o histórico de cota é fornecido. Usa-se \textit{zero-shot} no sentido de ausência de ajuste local dos pesos; o tamanho do contexto é selecionado na validação. Logo, não se trata de uma aplicação sem seleção de configuração. Chronos, Moirai e PatchTST situam o desenvolvimento da área e não integram os experimentos deste artigo.
+
+\textbf{Avaliação e lacuna investigada.} O GIFT-Eval organiza a avaliação de modelos gerais em tarefas heterogêneas e explicita a importância de separar pré-treinamento e teste \cite{aksu2024}. Para a bacia, é necessário complementar benchmarks gerais com controle de informação por origem, baselines locais e interpretação física dos erros. A separação cronológica \cite{hyndman2021}, a escolha de medidas de acurácia \cite{hyndman2006} e a dependência temporal considerada por reamostragem em blocos \cite{kunsch1989} orientam esse controle. A lacuna investigada é, portanto, a evidência empírica sobre a transferência do TimesFM para a cota do Madeira sob entradas estritamente univariadas, e não a ausência de aprendizado profundo na hidrologia ou de previsão na região.
+
+\section{Dados e preparação das séries}
+Foram utilizados arquivos de cota provenientes do Hidroweb, mantido pela Agência Nacional de Águas e Saneamento Básico \cite{ana2026}. O recorte compreende 01/01/1991 a 31/12/2023, totalizando 12.053 datas por estação. As estações-alvo são Porto Velho (15400000), Humaitá (15630000) e Manicoré (15700000). Antes da reconstrução havia 21 dias faltantes em Humaitá e nenhum nas outras duas. As cotas são mantidas em centímetros, unidade especificada para os campos diários \texttt{Cota01} a \texttt{Cota31} na documentação do Sistema Hidro \cite{ana2012}. Não houve conversão de escala física. Como cada estação possui sua referência de nível, os valores absolutos de cota não devem ser interpretados como altitudes diretamente comparáveis entre estações.
+
+A preparação reteve somente registros com \texttt{NivelConsistencia = 2}, identificados como consistidos no cabeçalho dos arquivos utilizados. Os registros selecionados estavam marcados como média diária. As colunas mensais foram convertidas em pares data--cota, descartando datas inexistentes no calendário e valores não numéricos. O procedimento assegura uma observação por data e verifica a continuidade diária. Não foi aplicado um filtro adicional aos códigos de status de cada cota; por isso, ``consistido'' não significa necessariamente ausência de estimativas já existentes na fonte.
+
+Em Humaitá, as lacunas ocorreram entre 15 e 30 de abril de 2014 e entre 12 e 16 de maio de 2014. O primeiro intervalo, de 16 dias, foi preenchido com valores de consistência 2 da estação Santo Antônio (15629000). Os cinco dias restantes foram interpolados linearmente entre as observações adjacentes. Essa estação auxiliar não constitui alvo nem covariável dos modelos de previsão. A transferência foi direta, sem calibração entre referências de nível, seguindo o procedimento do conjunto de dados preparado; sua influência não foi objeto de uma análise de sensibilidade. As 21 substituições representam aproximadamente 0,17\% da série de Humaitá e pertencem exclusivamente ao treinamento inicial. Na validação e no teste, os valores foram conferidos contra os registros consistidos originais, sem imputação adicional produzida pelo estudo.
+
+\section{Método experimental}
+\subsection{Divisão temporal e origens de previsão}
+O protocolo usa treinamento de 1991 a 2015, validação de 2016 a 2020 e teste de 2021 a 2023. A validação seleciona as configurações. Em seguida, LSTM e SARIMA são ajustados novamente com dados de 1991--2020; o TimesFM conserva seus pesos pré-treinados e utiliza o contexto selecionado. O ajuste final não utiliza alvos do teste. Os períodos compreendem 9.131 dias de treinamento inicial, 1.827 de validação e 1.095 de teste por estação.
+
+A origem de previsão é a última data cujo valor observado está disponível para a emissão de uma previsão. Para uma origem $t$, cada modelo recebe somente observações até $t$ e produz a trajetória $(\hat y_{t+1|t},\ldots,\hat y_{t+90|t})$. Os horizontes principais são $\mathcal{H}=\{7,15,30,60,90\}$. As origens avançam sete dias e são mantidas apenas quando todos os 90 alvos estão contidos na respectiva partição. Assim, obtêm-se 249 origens na validação e 144 no teste, idênticas para todos os modelos e estações. No teste, a primeira origem é 31/12/2020 e a última, 28/09/2023. Os valores observados posteriormente podem integrar o histórico de origens futuras, mas não alteram uma previsão já emitida.
+
+Os parâmetros permanecem fixos durante cada período de avaliação. O SARIMA atualiza seu estado com as novas observações, sem reestimar coeficientes; LSTM e TimesFM recebem contextos atualizados. Isso caracteriza uma avaliação retrospectiva com atualização das entradas, e não um retreinamento semanal. A disponibilidade operacional tardia de dados consistidos não é simulada.
+
+\subsection{TimesFM pré-treinado}
+O TimesFM 3.0 é aplicado sem treinamento local de pesos, utilizando o \textit{checkpoint} \texttt{google/timesfm-3.0-pytorch}. O contexto é a sequência de observações passadas fornecida ao modelo. São comparados contextos de 365, 730 e 1.460 dias, escolhidos separadamente por estação pelo mesmo critério de MAE de validação nos cinco horizontes. A saída pontual corresponde à mediana produzida pelo modelo. Não são fornecidas covariáveis, informações de outras estações ou valores futuros; a inferência é realizada em lotes de oito contextos, com a opção de média simétrica da implementação desativada.
+
+A Tabela~\ref{tab:configs} apresenta as configurações selecionadas. O uso de informação externa no pré-treinamento distingue o TimesFM da LSTM local: igualdade de origens e alvos não implica igualdade do volume total de informação utilizado para aprender os pesos. A avaliação também não estabelece que as séries estudadas estiveram ausentes do corpus de pré-treinamento.
+
+\begin{table}[htbp]
+\centering
+\caption{Configurações selecionadas exclusivamente na validação. $L$ é o contexto em dias e $U$ o número de unidades LSTM. Épocas na ordem das sementes 17, 42 e 123.}
+\label{tab:configs}
+\input{tables/configurations.tex}
+\end{table}
+
+\subsection{LSTM com treinamento local}
+Foi treinada uma rede independente por estação, com uma camada LSTM e uma camada linear que gera simultaneamente os 90 valores futuros. A busca combina contextos de 90, 365 e 730 dias com 32 ou 64 unidades recorrentes, totalizando seis configurações. Cada configuração é avaliada com sementes 17, 42 e 123. As janelas de treinamento têm passo diário e todos os seus alvos permanecem dentro do intervalo de ajuste. A normalização utiliza média e desvio-padrão calculados somente nesse intervalo e é desfeita antes da avaliação.
+
+Utiliza-se Adam, taxa de aprendizado $10^{-3}$, lotes de 64 janelas e limitação da norma dos gradientes a 1. O treinamento considera até 60 épocas, com parada antecipada após oito épocas sem melhoria. A função de perda é o erro absoluto médio nos 90 passos:
+\begin{equation}
+\mathcal{L}_{\mathrm{LSTM}} = \frac{1}{90N}\sum_{i=1}^{N}\sum_{k=1}^{90}
+\left|z_{i+k}-\hat z_{i+k|i}\right|,
+\label{eq:loss}
+\end{equation}
+onde $N$ é o número de janelas e $i$ identifica a origem de cada janela; $z_{i+k}$ e $\hat z_{i+k|i}$ são, respectivamente, a cota normalizada observada e prevista no passo $k$ dessa janela. A parada antecipada usa, em contraste, o MAE de validação nos cinco horizontes principais. Seleciona-se a configuração com menor MAE médio entre horizontes, origens e sementes. No ajuste final, cada semente é treinada pelo número de épocas selecionado para ela na validação. Os resultados representam a média das métricas das três execuções, não a métrica de uma média das previsões e tampouco a melhor semente escolhida no teste.
+
+\subsection{Referências de comparação}
+A persistência repete a última cota observada, $\hat y_{t+h|t}=y_t$. A persistência sazonal usa a cota da mesma data do ano anterior, conhecida na origem; para 29 de fevereiro, usa-se 28 de fevereiro do ano anterior. Essa referência foi adicionada após a inspeção do teste. O modelo autorregressivo integrado de médias móveis sazonal (SARIMA) pertence à família restrita SARIMA$(p,d,q)(0,1,0)_{365}$. A busca inclui $(p,d,q)\in\{(1,0,0),(2,0,0),(1,0,1),(1,1,0),(2,1,0),(1,1,1)\}$, sem constante. Os coeficientes são estimados por máxima verossimilhança e a configuração é escolhida por MAE de validação. Não se explora uma grade de termos autorregressivos ou de média móvel sazonais.
+
+Ajusta-se ARIMA à diferença $w_t=y_t-y_{t-365}$. Para $h\leq90$, a reconstrução $\hat y_{t+h|t}=\hat w_{t+h|t}+y_{t+h-365}$ usa cotas conhecidas na origem. Descartam-se os primeiros 365 dias e o ciclo fixo não corrige anos bissextos. A ordem selecionada foi $(1,0,1)$ nas três estações; trata-se de busca sazonal restrita.
+
+\subsection{Métricas, incerteza e rastreabilidade}
+O resultado principal avalia o erro no dia exato $h$, e não a média dos dias 1 a $h$. Para $T$ origens comuns, define-se $e_{t,h}=y_{t+h}-\hat y_{t+h|t}$ e calculam-se
+\begin{equation}
+\operatorname{MAE}_h=\frac{1}{T}\sum_t|e_{t,h}|,
+\qquad
+\operatorname{RMSE}_h=\sqrt{\frac{1}{T}\sum_t e_{t,h}^{2}}.
+\label{eq:metrics}
+\end{equation}
+O MAE é o critério principal; o RMSE atribui maior peso a erros elevados. Ambos são reportados em centímetros, por estação.
+
+Comparam-se diretamente perdas absolutas do TimesFM com LSTM, SARIMA e persistência sazonal, nas mesmas origens. A diferença de MAE é TimesFM menos referência; para a LSTM, calcula-se a média das perdas das três sementes em cada origem. Emprega-se \textit{bootstrap} circular pareado com 20.000 reamostragens e blocos de 13 origens semanais. São calculados intervalos percentis pontuais de 95\% e intervalos com correção de Bonferroni para uma família de 45 contrastes (três estações, cinco horizontes e três referências). A correção adota $\alpha/45$ por contraste, com $\alpha=0{,}05$, ampliando os intervalos para considerar a multiplicidade. Blocos de 7 e 26 origens avaliam a sensibilidade ao comprimento escolhido. Os intervalos são aproximados e não incluem a incerteza entre sementes nem garantem capturar toda a dependência temporal.
+
+A análise por ano considera o ano da data-alvo. As fases sazonais derivam exclusivamente da climatologia diária de 1991--2020, suavizada por 31 dias: os quartis inferior e superior dos valores da climatologia suavizada definem fases de nível baixo (estiagem) e alto (cheia), enquanto os demais dias são classificados como enchente ou vazante pela inclinação. Para extremos, usam-se os percentis 10 e 90 das cotas diárias de 1991--2020 por estação; os grupos são definidos pela cota observada no alvo. Essas análises são retrospectivas e exploratórias, não avaliações de detecção de eventos ou alertas.
+
+O processamento usa Python 3.14.5, PyTorch 2.12.0, \texttt{statsmodels} 0.15.0 e \texttt{timesfm} 3.0.2, em CPU macOS/ARM64; a LSTM usa quatro \textit{threads} e execução determinística. A revisão do TimesFM é \texttt{43046b85ec22d584a13f8098c2ed39c889e129c2}. Arquivos CSV preservam previsões, alvos, origens e sementes; manifestos registram versões, configurações e códigos de verificação da integridade dos arquivos. A comparação verifica integridade e cobertura comum.
+
+\section{Resultados e discussão}
+\subsection{Acurácia por estação e horizonte}
+A Tabela~\ref{tab:errors} apresenta MAE para todas as combinações avaliadas. O TimesFM obteve os menores valores nas 15 combinações de estação e horizonte, tanto em MAE quanto em RMSE. Trata-se de uma vantagem observada dentro do recorte de teste e das configurações comparadas. As combinações não são réplicas estatisticamente independentes, pois compartilham períodos futuros e as estações pertencem à mesma bacia.
+
+\begin{table}[htbp]
+\centering
+\caption{MAE (cm) em 2021--2023 no dia exato do horizonte $h$. LSTM: média das métricas de três sementes. Menor valor por linha em negrito.}
+\label{tab:errors}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/errors.tex}
+\end{table}
+
+Frente à LSTM, a redução do MAE pelo TimesFM varia de 3,7\% a 9,7\% em Humaitá, de 20,5\% a 27,7\% em Manicoré e de 5,7\% a 39,7\% em Porto Velho.
+
+A LSTM não supera uniformemente o SARIMA: aos 90 dias em Porto Velho, registra MAE de 182,7 cm, contra 173,4 cm da referência estatística. O resultado distingue a evidência favorável ao TimesFM de uma afirmação genérica de superioridade do aprendizado profundo.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/overall_horizon_mae.pdf}
+\caption{MAE por estação e horizonte para todo o teste de 2021--2023. LSTM: média das métricas de três sementes.}
+\label{fig:overall}
+\end{figure}
+
+A Figura~\ref{fig:overall} complementa a tabela ao evidenciar a evolução do erro com o horizonte. A persistência apresenta crescimento acentuado, enquanto o TimesFM apresenta os menores MAEs agregados em todas as combinações. A LSTM supera a referência sazonal em diversos horizontes, mas o resultado não é uniforme.
+
+Aos 90 dias, o RMSE do TimesFM é 127,5 cm em Humaitá, 130,7 cm em Manicoré e 140,0 cm em Porto Velho, abaixo da LSTM (153,6, 179,2 e 229,4 cm). Os valores completos de RMSE permanecem nos resultados computacionais; essa métrica global não avalia eventos extremos.
+
+Na validação, a LSTM obteve menor MAE médio que o TimesFM nas três estações (80,7 contra 83,4 cm em Humaitá; 72,4 contra 78,4 cm em Manicoré; 102,2 contra 102,6 cm em Porto Velho). Nenhuma configuração foi escolhida a partir do teste.
+
+\subsection{Acurácia por ano de teste}
+A Figura~\ref{fig:annual} apresenta o MAE em cada estação por ano da data-alvo, com as três linhas correspondendo a 2021, 2022 e 2023. Os painéis mostram os cinco horizontes e as mesmas escalas dos gráficos agregados. Assim, é possível observar como a ordenação varia no tempo: aos 90 dias em Manicoré em 2022, o TimesFM apresenta MAE de 128,6 cm, contra 118,4 cm da LSTM, apesar de ser melhor no agregado.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/annual_horizon_mae.pdf}
+\caption{MAE por estação, horizonte e ano da data-alvo. LSTM: média das métricas de três sementes. A escala vertical é comum a todos os painéis e à Figura~\ref{fig:overall}; a cobertura anual não é uniforme.}
+\label{fig:annual}
+\end{figure}
+
+A quantidade de origens varia entre anos e horizontes. Em 2021, 2022 e 2023, são respectivamente 52, 52 e 40 para sete dias; 51, 52 e 41 para 15 dias; 48, 53 e 43 para 30 dias; 44, 52 e 48 para 60 dias; e 40, 52 e 52 para 90 dias. Os grupos não cobrem necessariamente as mesmas fases sazonais. As comparações anuais são descritivas e não substituem a análise pareada de incerteza.
+
+\subsection{Comparação pareada e avaliação por condições}
+Aos 90 dias, a persistência sazonal apresenta MAE de 145,3 cm em Humaitá, 137,0 cm em Manicoré e 159,1 cm em Porto Velho, acima do TimesFM nas três estações. Na comparação pareada, os intervalos corrigidos favorecem o TimesFM em 2 de 15 contrastes contra LSTM, 13 de 15 contra SARIMA e 14 de 15 contra persistência sazonal. Na comparação com a LSTM, os dois contrastes favoráveis correspondem a sete dias em Manicoré e Porto Velho. A Figura~\ref{fig:paired} mostra as diferenças e os intervalos; sua amplitude evidencia que a menor média observada não implica evidência conclusiva em todas as combinações. Um intervalo que cruza zero é compatível com diferenças em ambos os sentidos; isso não demonstra equivalência entre modelos.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/paired.pdf}
+\caption{Diferença de MAE: TimesFM menos LSTM. Barras: intervalos percentis aproximados com correção de Bonferroni para 45 contrastes. Valores negativos favorecem TimesFM; barras que cruzam zero não permitem determinar o sentido da diferença pelo critério adotado.}
+\label{fig:paired}
+\end{figure}
+
+Com blocos de 7, 13 e 26 origens, respectivamente, os números de intervalos corrigidos favoráveis são 3, 2 e 2 contra LSTM; 14, 13 e 15 contra SARIMA; e 12, 14 e 14 contra a persistência sazonal. Essa sensibilidade e o caráter \textit{post hoc} recomendam interpretar os intervalos como evidência exploratória.
+
+Na fase de cheia climatológica em Humaitá, aos 90 dias, o TimesFM registra 119,1 cm contra 51,6 cm da LSTM. Entre alvos acima do percentil 90 em Porto Velho, aos 90 dias, os MAEs são 80,9 e 48,3 cm, respectivamente, com apenas seis origens. Esses grupos são pequenos e dependentes; a análise não mede acerto de alertas nem permite generalizar conclusões por evento.
+
+\section{Limitações e ameaças à validade}
+O recorte de três estações e três anos de teste limita a generalização. Origens compartilham períodos e as estações são espacialmente relacionadas. Estratos por ano e extremos têm amostras menores; as fases climatológicas não necessariamente coincidem com o estado observado em cada ano. Faltam períodos independentes e análise por eventos.
+
+A comparação não isola o efeito causal do pré-treinamento, pois as arquiteturas e os procedimentos de ajuste também diferem. O SARIMA possui família restrita, sem busca sazonal mais ampla ou referência de climatologia diária. A LSTM usa grade pequena e três sementes; o TimesFM herda aprendizado externo, com orçamento não equivalente e sobreposição de pré-treinamento não verificada. Um modelo disponibilizado em 2026 aplicado a 2021--2023 caracteriza avaliação retrospectiva, não implantação histórica.
+
+A transferência de 16 cotas de Santo Antônio para Humaitá, sem calibração entre referências de nível, requer análise de sensibilidade. O filtro de consistência não exclui estimativas prévias da fonte. As análises adicionais e a escolha da referência sazonal ocorreram após a inspeção do teste; o ajuste de multiplicidade não elimina vieses de decisões exploratórias. A incerteza entre sementes e a sobreposição com o pré-treinamento permanecem sem quantificação.
+
+\section{Conclusão}
+Este trabalho avaliou o TimesFM 3.0 na previsão univariada de cota em Porto Velho, Humaitá e Manicoré, com persistência, persistência sazonal, SARIMA e LSTM como referências. Em um protocolo cronológico com horizontes de 7 a 90 dias, o TimesFM apresentou os menores MAE e RMSE em todas as combinações de estação e horizonte. Frente à LSTM, as reduções do MAE variaram de 3,7\% a 39,7\%, indicando potencial do TimesFM para esse cenário de previsão hidrológica.
+
+A vantagem agregada não é uniforme entre anos ou condições hidrológicas. Os intervalos corrigidos favorecem o TimesFM sobre a LSTM em duas de 15 comparações, restringindo a evidência de superioridade consistente. Esses resultados sustentam a investigação do modelo na bacia, com confirmação necessária em outros períodos. Como continuidade, propõem-se confirmação em períodos independentes, avaliação por eventos, análise de sensibilidade à reconstrução dos dados e auditoria do pré-treinamento. Essas etapas permitiriam examinar a robustez do benefício observado e sua adequação a aplicações operacionais na Bacia do Rio Madeira.
+
+\bibliographystyle{sbc}
+\bibliography{references}
+\end{document}

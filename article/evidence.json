@@ -1,0 +1,81 @@
+{
+  "manuscript_language": "pt-BR",
+  "anonymous": true,
+  "figures": 3,
+  "tables": 2,
+  "checks": {
+    "mae_mean_timesfm_wins": 15,
+    "rmse_mean_timesfm_wins": 15,
+    "station_horizon_combinations": 15,
+    "paired_family_size": 45,
+    "block13_adjusted_timesfm_vs_lstm_favorable": 2,
+    "block13_adjusted_timesfm_vs_sarima_favorable": 13,
+    "block13_adjusted_timesfm_vs_seasonal_favorable": 14
+  },
+  "sources": {
+    "experiments/river_stage_v1/comparison/metrics_summary.csv": "f759e75b6ad204432190c8e8eb83e92dc94bb0e3d9e121ce36b57b1a95573d54",
+    "experiments/river_stage_v1/comparison/metrics_by_seed.csv": "069a5bc11fca73689f6fcf7845d806801a07c2cec56320001da4b2932a08d02a",
+    "experiments/river_stage_v1/comparison/comparison_manifest.json": "c51b397c06559dbabbb08e565b1e6f7dc5c195b0fbed0a1921982524b7e3de5d",
+    "experiments/river_stage_v1/persistence/manifest.json": "1b9eafb0860bc87dbb45deb4b3e587737a5a0e267250ad7bef6bfecbef3bdda0",
+    "experiments/river_stage_v1/sarima/manifest.json": "3189f76a63b221b80c40c96fa6ddfdbf046d098617d630bcf0a1de27404b030e",
+    "experiments/river_stage_v1/lstm/manifest.json": "a0db1d61c595c7985ef00bfc07179930657b8de116bc350bacf230a28d28ee37",
+    "experiments/river_stage_v1/timesfm/manifest.json": "fca1480cc4a2f7a61f6181150fa0a6b83a84bcb84c74d0729421efc185a0f926",
+    "experiments/river_stage_v1/lstm/timings.csv": "5680511305605fe03e50ea1e157e2348d23b831d7d2e12dbc3ece09a376e2fa4",
+    "experiments/river_stage_v1/timesfm/timings.csv": "ea95e8777dfc20bf46f1a146b87993844675d59bf232a8886b5a634741431a74",
+    "analyze_forecast_robustness.py": "132cdd1a826c9be24037e72a78e1637a976c446be3d0fbcf7ebe922c7da9dc0c",
+    "experiments/river_stage_v1/robustness/analysis_manifest.json": "90127c162dc8c9fc2b2ce0451a9d2bde6d4cd4caeffdeb60faf9756c4bce19dc",
+    "experiments/river_stage_v1/robustness/overall_metrics.csv": "67cc5d5410dd9e4faac21d6e06c97030b822050081737f9b2f4b1df7a0348b95",
+    "experiments/river_stage_v1/robustness/paired_mae_differences.csv": "52cea74b418af83f71defae4c4d130b8ddcf277194151fa8dd3d3298ed95e619",
+    "experiments/river_stage_v1/robustness/stratified_metrics.csv": "744a968c46266ce833dd7c5a13ae4b004412fea61de97dece9c7477522aab23b",
+    "article/generate_assets.py": "16ad870320d8b4a4c74affdfe813d2da02ce7d486072707c8af41962138bddbf"
+  },
+  "verified_pdf_pages": 12,
+  "references": 20,
+  "annual_figure": {
+    "horizons": [
+      7,
+      15,
+      30,
+      60,
+      90
+    ],
+    "years": [
+      2021,
+      2022,
+      2023
+    ],
+    "grouping": "target-date year",
+    "samples_2021_2022_2023": {
+      "7": [
+        52,
+        52,
+        40
+      ],
+      "30": [
+        48,
+        53,
+        43
+      ],
+      "90": [
+        40,
+        52,
+        52
+      ],
+      "15": [
+        51,
+        52,
+        41
+      ],
+      "60": [
+        44,
+        52,
+        48
+      ]
+    },
+    "seasonal_coverage_uniform": false,
+    "overall_panels": 3,
+    "annual_panels": 9,
+    "shared_y_scale": true
+  },
+  "editorial_review": "article/REVIEW.md"
+}
