@@ -8,7 +8,7 @@ Definições:
 - Teste: origens semanais contínuas a partir de ``test.fit_ends[0]`` com todos
   os H alvos até ``test.end``. Cada origem pertence à janela do maior
   ``fit_end <= origem``; os modelos locais são reajustados com dados até esse
-  ``fit_end`` (reajuste anual no v2; único no v1).
+  ``fit_end`` (reajuste anual).
 - Alvos não observados (doadora/interpolação) são mascarados na seleção e
   proibidos no teste.
 """

@@ -1,0 +1,289 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/size12.clo))
+(./sbc-template.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/times.sty)
+(./titlesec.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/t1ptm.fd))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/babel.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/locale/en/babel-engl
+ish.tex)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/locale/pt/babel-braz
+ilian.tex)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel-english/english.ldf)
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel-portuges/brazilian.l
+df)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (build/main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+Underfull \hbox (badness 1635) in paragraph at lines 19--21
+\T1/ptm/m/it/12 com-bi-na-ti-ons. Its MAE re-duc-tion against LSTM ran-ges from
+ 3.7% to
+
+Underfull \hbox (badness 1902) in paragraph at lines 19--21
+\T1/ptm/m/it/12 lu-a-ted set-ting, without es-ta-blishing ge-ne-ral sta-tis-ti-
+cal su-pe-ri-o-rity.  
+[1{/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/
+usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd) [2]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmss.fd) [3{/usr/local/
+texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] [4]
+(./tables/configurations.tex) [5]
+Underfull \hbox (badness 1242) in paragraph at lines 135--136
+\T1/ptm/m/n/12 e \T1/lmtt/m/n/12 timesfm \T1/ptm/m/n/12 3.0.2, em CPU, so-bre m
+a-cOS/ARM64; a LSTM uti-liza qua-tro \T1/ptm/m/it/12 th-re-
+
+Underfull \hbox (badness 1931) in paragraph at lines 135--136
+\T1/ptm/m/it/12 ads \T1/ptm/m/n/12 e al-go-rit-mos de-ter-mi-nís-ti-cos. O re-g
+is-tro do Ti-mesFM iden-ti-fica a re-vi-são
+(./tables/errors.tex) [6] [7 <./figures/errors.pdf>] [8 <./figures/skill.pdf>]
+(build/main.bbl
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [9])
+[10] (build/main.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/202
+6basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive
+/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/tex
+live/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/
+texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/loc
+al/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/l
+ocal/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+</usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt12.pfb></usr/lo
+cal/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/t
+exlive/2026basic/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texli
+ve/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/20
+26basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on build/main.pdf (10 pages, 263005 bytes).
+Transcript written on build/main.log.
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: build/main.aux
+The style file: sbc.bst
+Database file #1: references.bib
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/size12.clo))
+(./sbc-template.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/times.sty)
+(./titlesec.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/t1ptm.fd))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/babel.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/locale/en/babel-engl
+ish.tex)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/locale/pt/babel-braz
+ilian.tex)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel-english/english.ldf)
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel-portuges/brazilian.l
+df)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (build/main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+Underfull \hbox (badness 1635) in paragraph at lines 19--21
+\T1/ptm/m/it/12 com-bi-na-ti-ons. Its MAE re-duc-tion against LSTM ran-ges from
+ 3.7% to
+
+Underfull \hbox (badness 1902) in paragraph at lines 19--21
+\T1/ptm/m/it/12 lu-a-ted set-ting, without es-ta-blishing ge-ne-ral sta-tis-ti-
+cal su-pe-ri-o-rity.  
+[1{/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/
+usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd) [2]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmss.fd) [3{/usr/local/
+texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] [4]
+(./tables/configurations.tex) [5]
+Underfull \hbox (badness 1242) in paragraph at lines 135--136
+\T1/ptm/m/n/12 e \T1/lmtt/m/n/12 timesfm \T1/ptm/m/n/12 3.0.2, em CPU, so-bre m
+a-cOS/ARM64; a LSTM uti-liza qua-tro \T1/ptm/m/it/12 th-re-
+
+Underfull \hbox (badness 1931) in paragraph at lines 135--136
+\T1/ptm/m/it/12 ads \T1/ptm/m/n/12 e al-go-rit-mos de-ter-mi-nís-ti-cos. O re-g
+is-tro do Ti-mesFM iden-ti-fica a re-vi-são
+(./tables/errors.tex) [6] [7 <./figures/errors.pdf>] [8 <./figures/skill.pdf>]
+(build/main.bbl
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [9])
+[10] (build/main.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/202
+6basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive
+/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/tex
+live/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/
+texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/loc
+al/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/l
+ocal/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+</usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt12.pfb></usr/lo
+cal/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/t
+exlive/2026basic/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texli
+ve/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/20
+26basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on build/main.pdf (10 pages, 263005 bytes).
+Transcript written on build/main.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/size12.clo))
+(./sbc-template.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/times.sty)
+(./titlesec.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/t1ptm.fd))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/babel.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/locale/en/babel-engl
+ish.tex)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel/locale/pt/babel-braz
+ilian.tex)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel-english/english.ldf)
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/babel-portuges/brazilian.l
+df)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
+ef) (build/main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.s
+ty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+))
+Underfull \hbox (badness 1635) in paragraph at lines 19--21
+\T1/ptm/m/it/12 com-bi-na-ti-ons. Its MAE re-duc-tion against LSTM ran-ges from
+ 3.7% to
+
+Underfull \hbox (badness 1902) in paragraph at lines 19--21
+\T1/ptm/m/it/12 lu-a-ted set-ting, without es-ta-blishing ge-ne-ral sta-tis-ti-
+cal su-pe-ri-o-rity.  
+[1{/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/
+usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd) [2]
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmss.fd) [3{/usr/local/
+texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] [4]
+(./tables/configurations.tex) [5]
+Underfull \hbox (badness 1242) in paragraph at lines 135--136
+\T1/ptm/m/n/12 e \T1/lmtt/m/n/12 timesfm \T1/ptm/m/n/12 3.0.2, em CPU, so-bre m
+a-cOS/ARM64; a LSTM uti-liza qua-tro \T1/ptm/m/it/12 th-re-
+
+Underfull \hbox (badness 1931) in paragraph at lines 135--136
+\T1/ptm/m/it/12 ads \T1/ptm/m/n/12 e al-go-rit-mos de-ter-mi-nís-ti-cos. O re-g
+is-tro do Ti-mesFM iden-ti-fica a re-vi-são
+(./tables/errors.tex) [6] [7 <./figures/errors.pdf>] [8 <./figures/skill.pdf>]
+(build/main.bbl
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [9])
+[10] (build/main.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2026bas
+ic/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/202
+6basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive
+/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/tex
+live/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/
+texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/loc
+al/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/l
+ocal/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+</usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></u
+sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmtt12.pfb></usr/lo
+cal/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/t
+exlive/2026basic/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texli
+ve/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/20
+26basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on build/main.pdf (10 pages, 263005 bytes).
+Transcript written on build/main.log.

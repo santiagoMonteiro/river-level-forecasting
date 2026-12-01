@@ -7,12 +7,18 @@ __pycache__/
 .pytest_cache/
 .model_cache/
 
-# Resultados (regeneráveis; v1 original preservado em results/legacy_v1)
+# Resultados (regeneráveis)
 experiments/
 results/
 
 # Sistema e build
 .DS_Store
-article/build/
 paper/build/
 output/
+logs/
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.pdf

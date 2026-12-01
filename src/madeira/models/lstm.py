@@ -1,6 +1,6 @@
 """LSTM direta de H saídas, normalização só com o período de ajuste.
 
-``loss = "mae"``: uma saída por dia (v1). ``loss = "pinball"``: H x Q saídas
+``loss = "mae"``: uma saída por dia. ``loss = "pinball"``: H x Q saídas
 treinadas com perda quantílica média; a previsão pontual é o quantil 0,5.
 Parada antecipada usa o MAE nos horizontes principais (alvos observados).
 """

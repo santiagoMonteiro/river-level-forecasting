@@ -1,0 +1,948 @@
+{
+  "friedman": {
+    "mean_rank": {
+      "persistence": 6.508333333333334,
+      "seasonal_naive": 5.775,
+      "sarima": 4.591666666666667,
+      "lstm": 3.183333333333333,
+      "timesfm": 1.7,
+      "chronos": 2.091666666666667,
+      "moirai": 4.15
+    },
+    "friedman_stat": 499.20714285714257,
+    "friedman_p": 1.2459416294089188e-104,
+    "nemenyi_cd": 0.8224368060829963,
+    "n_blocks": 120,
+    "k": 7
+  },
+  "mae": {
+    "humaita": {
+      "7": {
+        "chronos": 43.3,
+        "lstm": 48.8,
+        "moirai": 46.0,
+        "persistence": 62.2,
+        "sarima": 63.6,
+        "seasonal_naive": 157.4,
+        "timesfm": 41.1
+      },
+      "15": {
+        "chronos": 61.7,
+        "lstm": 64.9,
+        "moirai": 67.4,
+        "persistence": 113.1,
+        "sarima": 83.6,
+        "seasonal_naive": 156.5,
+        "timesfm": 59.3
+      },
+      "30": {
+        "chronos": 83.2,
+        "lstm": 87.8,
+        "moirai": 97.4,
+        "persistence": 209.5,
+        "sarima": 107.9,
+        "seasonal_naive": 156.2,
+        "timesfm": 78.9
+      },
+      "60": {
+        "chronos": 101.2,
+        "lstm": 113.5,
+        "moirai": 135.6,
+        "persistence": 398.4,
+        "sarima": 136.6,
+        "seasonal_naive": 154.1,
+        "timesfm": 95.9
+      },
+      "90": {
+        "chronos": 117.7,
+        "lstm": 135.5,
+        "moirai": 180.8,
+        "persistence": 564.4,
+        "sarima": 151.1,
+        "seasonal_naive": 152.4,
+        "timesfm": 106.5
+      }
+    },
+    "manicore": {
+      "7": {
+        "chronos": 29.8,
+        "lstm": 34.5,
+        "moirai": 30.8,
+        "persistence": 56.7,
+        "sarima": 40.7,
+        "seasonal_naive": 160.0,
+        "timesfm": 27.3
+      },
+      "15": {
+        "chronos": 49.6,
+        "lstm": 53.2,
+        "moirai": 52.3,
+        "persistence": 113.6,
+        "sarima": 64.7,
+        "seasonal_naive": 159.2,
+        "timesfm": 47.7
+      },
+      "30": {
+        "chronos": 73.8,
+        "lstm": 76.4,
+        "moirai": 85.3,
+        "persistence": 216.8,
+        "sarima": 95.1,
+        "seasonal_naive": 158.3,
+        "timesfm": 73.3
+      },
+      "60": {
+        "chronos": 101.1,
+        "lstm": 106.6,
+        "moirai": 131.0,
+        "persistence": 415.2,
+        "sarima": 133.9,
+        "seasonal_naive": 156.1,
+        "timesfm": 105.6
+      },
+      "90": {
+        "chronos": 120.0,
+        "lstm": 127.2,
+        "moirai": 175.4,
+        "persistence": 588.3,
+        "sarima": 160.8,
+        "seasonal_naive": 154.3,
+        "timesfm": 123.2
+      }
+    },
+    "porto_velho": {
+      "7": {
+        "chronos": 57.0,
+        "lstm": 63.2,
+        "moirai": 62.1,
+        "persistence": 75.1,
+        "sarima": 81.1,
+        "seasonal_naive": 174.1,
+        "timesfm": 56.3
+      },
+      "15": {
+        "chronos": 77.2,
+        "lstm": 82.4,
+        "moirai": 85.9,
+        "persistence": 123.5,
+        "sarima": 100.9,
+        "seasonal_naive": 175.7,
+        "timesfm": 75.7
+      },
+      "30": {
+        "chronos": 95.3,
+        "lstm": 107.8,
+        "moirai": 116.5,
+        "persistence": 216.6,
+        "sarima": 126.7,
+        "seasonal_naive": 175.9,
+        "timesfm": 92.9
+      },
+      "60": {
+        "chronos": 112.9,
+        "lstm": 142.1,
+        "moirai": 167.8,
+        "persistence": 407.6,
+        "sarima": 153.9,
+        "seasonal_naive": 173.9,
+        "timesfm": 109.9
+      },
+      "90": {
+        "chronos": 128.2,
+        "lstm": 167.9,
+        "moirai": 234.3,
+        "persistence": 577.4,
+        "sarima": 160.9,
+        "seasonal_naive": 170.5,
+        "timesfm": 124.5
+      }
+    }
+  },
+  "crps": {
+    "humaita": {
+      "7": {
+        "chronos": 34.0,
+        "lstm": 38.3,
+        "moirai": 36.6,
+        "persistence": 48.4,
+        "sarima": 51.2,
+        "seasonal_naive": 126.0,
+        "timesfm": 32.4
+      },
+      "15": {
+        "chronos": 47.9,
+        "lstm": 50.5,
+        "moirai": 52.1,
+        "persistence": 87.1,
+        "sarima": 66.3,
+        "seasonal_naive": 125.6,
+        "timesfm": 45.8
+      },
+      "30": {
+        "chronos": 63.8,
+        "lstm": 68.4,
+        "moirai": 74.4,
+        "persistence": 158.5,
+        "sarima": 85.7,
+        "seasonal_naive": 125.2,
+        "timesfm": 60.6
+      },
+      "60": {
+        "chronos": 79.1,
+        "lstm": 88.5,
+        "moirai": 106.8,
+        "persistence": 290.5,
+        "sarima": 108.4,
+        "seasonal_naive": 123.3,
+        "timesfm": 74.0
+      },
+      "90": {
+        "chronos": 90.7,
+        "lstm": 106.4,
+        "moirai": 140.4,
+        "persistence": 406.1,
+        "sarima": 118.4,
+        "seasonal_naive": 121.8,
+        "timesfm": 82.5
+      }
+    },
+    "manicore": {
+      "7": {
+        "chronos": 23.5,
+        "lstm": 27.2,
+        "moirai": 24.7,
+        "persistence": 43.2,
+        "sarima": 33.1,
+        "seasonal_naive": 126.5,
+        "timesfm": 21.5
+      },
+      "15": {
+        "chronos": 38.7,
+        "lstm": 41.0,
+        "moirai": 41.0,
+        "persistence": 85.8,
+        "sarima": 52.8,
+        "seasonal_naive": 125.7,
+        "timesfm": 37.3
+      },
+      "30": {
+        "chronos": 57.4,
+        "lstm": 59.7,
+        "moirai": 65.6,
+        "persistence": 162.1,
+        "sarima": 76.8,
+        "seasonal_naive": 124.9,
+        "timesfm": 57.3
+      },
+      "60": {
+        "chronos": 78.4,
+        "lstm": 84.9,
+        "moirai": 103.8,
+        "persistence": 303.1,
+        "sarima": 108.6,
+        "seasonal_naive": 123.1,
+        "timesfm": 82.9
+      },
+      "90": {
+        "chronos": 93.3,
+        "lstm": 100.9,
+        "moirai": 139.4,
+        "persistence": 423.4,
+        "sarima": 128.2,
+        "seasonal_naive": 121.8,
+        "timesfm": 99.8
+      }
+    },
+    "porto_velho": {
+      "7": {
+        "chronos": 44.7,
+        "lstm": 49.9,
+        "moirai": 48.1,
+        "persistence": 57.9,
+        "sarima": 65.0,
+        "seasonal_naive": 140.0,
+        "timesfm": 43.9
+      },
+      "15": {
+        "chronos": 59.7,
+        "lstm": 64.3,
+        "moirai": 66.3,
+        "persistence": 95.3,
+        "sarima": 79.5,
+        "seasonal_naive": 141.0,
+        "timesfm": 58.4
+      },
+      "30": {
+        "chronos": 73.7,
+        "lstm": 84.1,
+        "moirai": 90.0,
+        "persistence": 165.1,
+        "sarima": 99.5,
+        "seasonal_naive": 140.8,
+        "timesfm": 71.5
+      },
+      "60": {
+        "chronos": 87.6,
+        "lstm": 111.4,
+        "moirai": 132.0,
+        "persistence": 299.6,
+        "sarima": 120.7,
+        "seasonal_naive": 139.8,
+        "timesfm": 85.3
+      },
+      "90": {
+        "chronos": 98.3,
+        "lstm": 133.1,
+        "moirai": 178.7,
+        "persistence": 417.8,
+        "sarima": 127.2,
+        "seasonal_naive": 136.5,
+        "timesfm": 95.5
+      }
+    }
+  },
+  "coverage80": {
+    "humaita": {
+      "7": {
+        "chronos": 0.758,
+        "lstm": 0.774,
+        "moirai": 0.706,
+        "persistence": 0.793,
+        "sarima": 0.647,
+        "seasonal_naive": 0.76,
+        "timesfm": 0.743
+      },
+      "15": {
+        "chronos": 0.795,
+        "lstm": 0.767,
+        "moirai": 0.77,
+        "persistence": 0.8,
+        "sarima": 0.706,
+        "seasonal_naive": 0.765,
+        "timesfm": 0.812
+      },
+      "30": {
+        "chronos": 0.802,
+        "lstm": 0.737,
+        "moirai": 0.8,
+        "persistence": 0.768,
+        "sarima": 0.691,
+        "seasonal_naive": 0.756,
+        "timesfm": 0.815
+      },
+      "60": {
+        "chronos": 0.805,
+        "lstm": 0.728,
+        "moirai": 0.832,
+        "persistence": 0.756,
+        "sarima": 0.699,
+        "seasonal_naive": 0.765,
+        "timesfm": 0.8
+      },
+      "90": {
+        "chronos": 0.778,
+        "lstm": 0.705,
+        "moirai": 0.706,
+        "persistence": 0.736,
+        "sarima": 0.709,
+        "seasonal_naive": 0.783,
+        "timesfm": 0.8
+      }
+    },
+    "manicore": {
+      "7": {
+        "chronos": 0.746,
+        "lstm": 0.763,
+        "moirai": 0.686,
+        "persistence": 0.805,
+        "sarima": 0.689,
+        "seasonal_naive": 0.741,
+        "timesfm": 0.733
+      },
+      "15": {
+        "chronos": 0.731,
+        "lstm": 0.767,
+        "moirai": 0.733,
+        "persistence": 0.793,
+        "sarima": 0.677,
+        "seasonal_naive": 0.751,
+        "timesfm": 0.768
+      },
+      "30": {
+        "chronos": 0.709,
+        "lstm": 0.715,
+        "moirai": 0.728,
+        "persistence": 0.753,
+        "sarima": 0.622,
+        "seasonal_naive": 0.753,
+        "timesfm": 0.775
+      },
+      "60": {
+        "chronos": 0.773,
+        "lstm": 0.687,
+        "moirai": 0.76,
+        "persistence": 0.719,
+        "sarima": 0.583,
+        "seasonal_naive": 0.765,
+        "timesfm": 0.738
+      },
+      "90": {
+        "chronos": 0.746,
+        "lstm": 0.691,
+        "moirai": 0.627,
+        "persistence": 0.699,
+        "sarima": 0.519,
+        "seasonal_naive": 0.775,
+        "timesfm": 0.731
+      }
+    },
+    "porto_velho": {
+      "7": {
+        "chronos": 0.763,
+        "lstm": 0.742,
+        "moirai": 0.736,
+        "persistence": 0.743,
+        "sarima": 0.699,
+        "seasonal_naive": 0.733,
+        "timesfm": 0.756
+      },
+      "15": {
+        "chronos": 0.765,
+        "lstm": 0.704,
+        "moirai": 0.793,
+        "persistence": 0.775,
+        "sarima": 0.758,
+        "seasonal_naive": 0.743,
+        "timesfm": 0.788
+      },
+      "30": {
+        "chronos": 0.768,
+        "lstm": 0.681,
+        "moirai": 0.822,
+        "persistence": 0.758,
+        "sarima": 0.765,
+        "seasonal_naive": 0.741,
+        "timesfm": 0.798
+      },
+      "60": {
+        "chronos": 0.788,
+        "lstm": 0.606,
+        "moirai": 0.825,
+        "persistence": 0.709,
+        "sarima": 0.78,
+        "seasonal_naive": 0.746,
+        "timesfm": 0.788
+      },
+      "90": {
+        "chronos": 0.775,
+        "lstm": 0.573,
+        "moirai": 0.679,
+        "persistence": 0.689,
+        "sarima": 0.773,
+        "seasonal_naive": 0.751,
+        "timesfm": 0.773
+      }
+    }
+  },
+  "relative_vs_lstm": {
+    "timesfm": {
+      "humaita": {
+        "7": {
+          "gain": 0.157,
+          "ci": [
+            0.093,
+            0.222
+          ],
+          "p_holm": 0.0001018869317469,
+          "superior": true
+        },
+        "15": {
+          "gain": 0.085,
+          "ci": [
+            0.021,
+            0.149
+          ],
+          "p_holm": 0.9345558076450532,
+          "superior": false
+        },
+        "30": {
+          "gain": 0.102,
+          "ci": [
+            0.001,
+            0.196
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "60": {
+          "gain": 0.155,
+          "ci": [
+            0.009,
+            0.285
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "90": {
+          "gain": 0.214,
+          "ci": [
+            0.056,
+            0.349
+          ],
+          "p_holm": 0.9576531574278594,
+          "superior": false
+        }
+      },
+      "manicore": {
+        "7": {
+          "gain": 0.207,
+          "ci": [
+            0.142,
+            0.27
+          ],
+          "p_holm": 2.0457891052858195e-07,
+          "superior": true
+        },
+        "15": {
+          "gain": 0.102,
+          "ci": [
+            0.019,
+            0.178
+          ],
+          "p_holm": 0.9634899303587396,
+          "superior": false
+        },
+        "30": {
+          "gain": 0.04,
+          "ci": [
+            -0.067,
+            0.141
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "60": {
+          "gain": 0.009,
+          "ci": [
+            -0.159,
+            0.149
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "90": {
+          "gain": 0.031,
+          "ci": [
+            -0.163,
+            0.187
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        }
+      },
+      "porto_velho": {
+        "7": {
+          "gain": 0.108,
+          "ci": [
+            0.068,
+            0.148
+          ],
+          "p_holm": 0.0001210115543441,
+          "superior": true
+        },
+        "15": {
+          "gain": 0.082,
+          "ci": [
+            0.031,
+            0.131
+          ],
+          "p_holm": 0.2993977740918373,
+          "superior": false
+        },
+        "30": {
+          "gain": 0.138,
+          "ci": [
+            0.046,
+            0.221
+          ],
+          "p_holm": 0.1695059751126937,
+          "superior": false
+        },
+        "60": {
+          "gain": 0.227,
+          "ci": [
+            0.097,
+            0.341
+          ],
+          "p_holm": 0.1014682743870169,
+          "superior": false
+        },
+        "90": {
+          "gain": 0.258,
+          "ci": [
+            0.106,
+            0.386
+          ],
+          "p_holm": 0.2920235640063235,
+          "superior": false
+        }
+      }
+    },
+    "chronos": {
+      "humaita": {
+        "7": {
+          "gain": 0.113,
+          "ci": [
+            0.059,
+            0.166
+          ],
+          "p_holm": 0.0080530612239539,
+          "superior": true
+        },
+        "15": {
+          "gain": 0.048,
+          "ci": [
+            -0.013,
+            0.106
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "30": {
+          "gain": 0.052,
+          "ci": [
+            -0.034,
+            0.133
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "60": {
+          "gain": 0.108,
+          "ci": [
+            -0.013,
+            0.221
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "90": {
+          "gain": 0.132,
+          "ci": [
+            -0.021,
+            0.268
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        }
+      },
+      "manicore": {
+        "7": {
+          "gain": 0.137,
+          "ci": [
+            0.067,
+            0.205
+          ],
+          "p_holm": 0.0289917221363308,
+          "superior": true
+        },
+        "15": {
+          "gain": 0.068,
+          "ci": [
+            -0.012,
+            0.149
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "30": {
+          "gain": 0.034,
+          "ci": [
+            -0.077,
+            0.142
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "60": {
+          "gain": 0.052,
+          "ci": [
+            -0.089,
+            0.171
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "90": {
+          "gain": 0.056,
+          "ci": [
+            -0.105,
+            0.185
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        }
+      },
+      "porto_velho": {
+        "7": {
+          "gain": 0.098,
+          "ci": [
+            0.057,
+            0.136
+          ],
+          "p_holm": 0.0020049914665971,
+          "superior": true
+        },
+        "15": {
+          "gain": 0.063,
+          "ci": [
+            0.015,
+            0.11
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "30": {
+          "gain": 0.116,
+          "ci": [
+            0.033,
+            0.191
+          ],
+          "p_holm": 0.4260688584888991,
+          "superior": false
+        },
+        "60": {
+          "gain": 0.206,
+          "ci": [
+            0.088,
+            0.313
+          ],
+          "p_holm": 0.1387034579584034,
+          "superior": false
+        },
+        "90": {
+          "gain": 0.236,
+          "ci": [
+            0.092,
+            0.362
+          ],
+          "p_holm": 0.3382380976337106,
+          "superior": false
+        }
+      }
+    },
+    "moirai": {
+      "humaita": {
+        "7": {
+          "gain": 0.058,
+          "ci": [
+            -0.007,
+            0.122
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "15": {
+          "gain": -0.039,
+          "ci": [
+            -0.118,
+            0.04
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "30": {
+          "gain": -0.109,
+          "ci": [
+            -0.241,
+            0.016
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "60": {
+          "gain": -0.195,
+          "ci": [
+            -0.411,
+            -0.004
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "90": {
+          "gain": -0.334,
+          "ci": [
+            -0.632,
+            -0.091
+          ],
+          "p_holm": 0.4577108232706861,
+          "superior": false
+        }
+      },
+      "manicore": {
+        "7": {
+          "gain": 0.108,
+          "ci": [
+            0.047,
+            0.165
+          ],
+          "p_holm": 0.142399957769536,
+          "superior": false
+        },
+        "15": {
+          "gain": 0.015,
+          "ci": [
+            -0.062,
+            0.089
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "30": {
+          "gain": -0.116,
+          "ci": [
+            -0.241,
+            0.001
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "60": {
+          "gain": -0.228,
+          "ci": [
+            -0.417,
+            -0.066
+          ],
+          "p_holm": 0.5753627012943446,
+          "superior": false
+        },
+        "90": {
+          "gain": -0.379,
+          "ci": [
+            -0.631,
+            -0.177
+          ],
+          "p_holm": 0.0216158149894313,
+          "superior": true
+        }
+      },
+      "porto_velho": {
+        "7": {
+          "gain": 0.017,
+          "ci": [
+            -0.034,
+            0.065
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "15": {
+          "gain": -0.043,
+          "ci": [
+            -0.109,
+            0.024
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "30": {
+          "gain": -0.082,
+          "ci": [
+            -0.209,
+            0.034
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "60": {
+          "gain": -0.181,
+          "ci": [
+            -0.421,
+            0.028
+          ],
+          "p_holm": 1.0,
+          "superior": false
+        },
+        "90": {
+          "gain": -0.396,
+          "ci": [
+            -0.738,
+            -0.124
+          ],
+          "p_holm": 0.3427092571210024,
+          "superior": false
+        }
+      }
+    }
+  },
+  "superior_counts": {
+    "abs_error:chronos>lstm": 3,
+    "abs_error:lstm>chronos": 0,
+    "abs_error:chronos>moirai": 8,
+    "abs_error:moirai>chronos": 0,
+    "abs_error:chronos>sarima": 14,
+    "abs_error:sarima>chronos": 0,
+    "abs_error:chronos>seasonal_naive": 12,
+    "abs_error:seasonal_naive>chronos": 0,
+    "abs_error:moirai>lstm": 0,
+    "abs_error:lstm>moirai": 1,
+    "abs_error:moirai>sarima": 5,
+    "abs_error:sarima>moirai": 1,
+    "abs_error:moirai>seasonal_naive": 9,
+    "abs_error:seasonal_naive>moirai": 0,
+    "abs_error:timesfm>chronos": 0,
+    "abs_error:chronos>timesfm": 0,
+    "abs_error:timesfm>lstm": 3,
+    "abs_error:lstm>timesfm": 0,
+    "abs_error:timesfm>moirai": 12,
+    "abs_error:moirai>timesfm": 0,
+    "abs_error:timesfm>sarima": 12,
+    "abs_error:sarima>timesfm": 0,
+    "abs_error:timesfm>seasonal_naive": 12,
+    "abs_error:seasonal_naive>timesfm": 0,
+    "crps:chronos>lstm": 4,
+    "crps:lstm>chronos": 0,
+    "crps:chronos>moirai": 8,
+    "crps:moirai>chronos": 0,
+    "crps:chronos>sarima": 14,
+    "crps:sarima>chronos": 0,
+    "crps:chronos>seasonal_naive": 12,
+    "crps:seasonal_naive>chronos": 0,
+    "crps:moirai>lstm": 0,
+    "crps:lstm>moirai": 1,
+    "crps:moirai>sarima": 6,
+    "crps:sarima>moirai": 0,
+    "crps:moirai>seasonal_naive": 9,
+    "crps:seasonal_naive>moirai": 0,
+    "crps:timesfm>chronos": 0,
+    "crps:chronos>timesfm": 0,
+    "crps:timesfm>lstm": 4,
+    "crps:lstm>timesfm": 0,
+    "crps:timesfm>moirai": 12,
+    "crps:moirai>timesfm": 0,
+    "crps:timesfm>sarima": 12,
+    "crps:sarima>timesfm": 0,
+    "crps:timesfm>seasonal_naive": 12,
+    "crps:seasonal_naive>timesfm": 0
+  },
+  "mcs_counts": {
+    "abs_error": {
+      "chronos": 11,
+      "lstm": 5,
+      "moirai": 1,
+      "timesfm": 15
+    },
+    "crps": {
+      "chronos": 10,
+      "lstm": 4,
+      "moirai": 1,
+      "timesfm": 15
+    }
+  },
+  "n_contrasts": 360,
+  "significant_holm": 186,
+  "case": {
+    "station": "manicore",
+    "origin": "2023-08-17"
+  }
+}

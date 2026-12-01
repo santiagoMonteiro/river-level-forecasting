@@ -1,0 +1,20 @@
+\begin{tabular}{lccccc}
+\toprule
+& \multicolumn{2}{c}{MAE} & \multicolumn{2}{c}{CRPS} & Sensib. MAE \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+Contraste $A$ vs. $B$ & $A$ sup. & $B$ sup. & $A$ sup. & $B$ sup. & b7/b13/b26 \\
+\midrule
+TimesFM vs. LSTM & 3 & 0 & 4 & 0 & 3/3/3 \\
+Chronos-2 vs. LSTM & 3 & 0 & 4 & 0 & 3/3/3 \\
+Moirai vs. LSTM & 0 & 1 & 0 & 1 & 0/0/0 \\
+TimesFM vs. SARIMA & 12 & 0 & 12 & 0 & 12/12/12 \\
+Chronos-2 vs. SARIMA & 14 & 0 & 14 & 0 & 14/14/14 \\
+Moirai vs. SARIMA & 5 & 1 & 6 & 0 & 5/5/5 \\
+TimesFM vs. Sazonal ingênuo & 12 & 0 & 12 & 0 & 12/12/12 \\
+Chronos-2 vs. Sazonal ingênuo & 12 & 0 & 12 & 0 & 12/12/12 \\
+Moirai vs. Sazonal ingênuo & 9 & 0 & 9 & 0 & 9/9/9 \\
+TimesFM vs. Chronos-2 & 0 & 0 & 0 & 0 & 0/0/0 \\
+TimesFM vs. Moirai & 12 & 0 & 12 & 0 & 12/12/12 \\
+Chronos-2 vs. Moirai & 8 & 0 & 8 & 0 & 8/8/8 \\
+\bottomrule
+\end{tabular}

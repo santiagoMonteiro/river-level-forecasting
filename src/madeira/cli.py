@@ -4,7 +4,6 @@ Exemplos:
   madeira prepare-data
   madeira run --config configs/v2.toml --model lstm
   madeira evaluate --config configs/v2.toml
-  madeira compare-legacy --config configs/v1.toml --model sarima
 """
 
 from __future__ import annotations
@@ -47,10 +46,10 @@ def evaluate(args) -> None:
     evaluate_experiment(load_config(args.config), models=args.model)
 
 
-def compare_legacy(args) -> None:
-    from .legacy import compare_with_legacy
+def report(args) -> None:
+    from .reporting import build_report
 
-    compare_with_legacy(load_config(args.config), args.model, args.legacy_dir)
+    build_report(load_config(args.config), out_dir=args.out)
 
 
 def main(argv=None) -> None:
@@ -73,11 +72,10 @@ def main(argv=None) -> None:
     p.add_argument("--model", nargs="+", default=None)
     p.set_defaults(func=evaluate)
 
-    p = sub.add_parser("compare-legacy", help="Compara previsões com o v1 original")
-    p.add_argument("--config", default="configs/v1.toml")
-    p.add_argument("--model", required=True, nargs="+")
-    p.add_argument("--legacy-dir", default="results/legacy_v1")
-    p.set_defaults(func=compare_legacy)
+    p = sub.add_parser("report", help="Figuras e tabelas do artigo a partir da avaliação")
+    p.add_argument("--config", required=True)
+    p.add_argument("--out", default="paper")
+    p.set_defaults(func=report)
 
     args = parser.parse_args(argv)
     try:

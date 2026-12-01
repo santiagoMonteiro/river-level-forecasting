@@ -1,0 +1,433 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage[T1]{fontenc}
+% BasicTeX não tem Helvetica/Courier (uhvr/ucrr); substitutos Latin Modern.
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[utf8]{inputenc}
+\usepackage[english,brazil]{babel}
+\usepackage{graphicx,url,booktabs,amsmath,amssymb}
+\providecommand{\href}[2]{#2}% hyperref conflita com babel no TeX Live 2026 básico
+
+\sloppy
+
+\title{Modelos fundacionais de séries temporais na previsão de cota\\
+do Rio Madeira: uma avaliação estatística com múltiplas janelas}
+
+\author{Santiago Augusto de Souza Monteiro, Sandro Haiden Teixeira}
+\address{}
+\makeatletter\renewcommand{\inst}[1]{}\makeatother
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We compare three pretrained time-series foundation models used without weight
+updates (TimesFM 3.0, Chronos-2 and Moirai 2.0) with a locally trained quantile
+LSTM, SARIMA and naive baselines for univariate daily river-stage forecasting at
+three Madeira River stations, 7 to 90 days ahead. A pre-registered rolling-origin
+protocol with eight annual refit windows (2016--2023, 405 weekly origins) scores
+point and quantile forecasts. Inference relies on Diebold--Mariano tests with
+Holm correction, block bootstrap, the Model Confidence Set and Friedman--Nemenyi
+ranks. TimesFM and Chronos-2 rank best and beat SARIMA in most cases, but their
+advantage over the LSTM is significant only at 7 days; Moirai degrades at long horizons.
+\end{abstract}
+
+\begin{resumo}
+Comparamos três modelos fundacionais de séries temporais pré-treinados, usados
+sem ajuste de pesos (TimesFM 3.0, Chronos-2 e Moirai 2.0), com uma LSTM quantílica
+treinada localmente, SARIMA e referências ingênuas na previsão univariada da cota
+diária em três estações do Rio Madeira, de 7 a 90 dias. Um protocolo
+pré-registrado com origens móveis e oito janelas anuais de reajuste (2016--2023,
+405 origens semanais) avalia previsões pontuais e quantílicas com testes de
+Diebold--Mariano corrigidos por Holm, \textit{bootstrap} em blocos, \textit{Model
+Confidence Set} e postos de Friedman--Nemenyi. TimesFM e Chronos-2 lideram e
+superam o SARIMA na maioria dos casos, mas a vantagem sobre a LSTM só é
+significativa a 7 dias; o Moirai degrada em horizontes longos.
+\end{resumo}
+
+\section{Introdução}
+
+A variabilidade hidrológica da Amazônia afeta populações ribeirinhas, navegação
+e abastecimento, e secas e cheias extremas têm se tornado mais
+frequentes~\cite{marengo2016}. Na Bacia do Rio Madeira, a cheia de 2014~\cite{espinoza2014}
+e a seca recorde de 2023~\cite{espinoza2024} ilustram essa exposição. Antecipar
+a \textit{cota} (nível da água em relação à referência local da estação) com
+semanas a meses de antecedência pode apoiar o planejamento, embora previsões
+retrospectivas não constituam, isoladamente, um sistema de alerta.
+
+Redes recorrentes treinadas por bacia ou entre bacias tornaram-se referência na
+hidrologia orientada a dados~\cite{kratzert2018,kratzert2019,nearing2024}. Mais
+recentemente, modelos fundacionais de séries temporais
+(TimesFM~\cite{das2024,jain2026}, Chronos~\cite{ansari2024,ansari2025} e
+Moirai~\cite{woo2024,liu2025moirai2}) passaram a produzir previsões
+\textit{zero-shot}, isto é, sem ajuste de pesos à série-alvo, a partir de
+pré-treinamento em grandes coleções heterogêneas. Avaliações gerais como o
+GIFT-Eval~\cite{aksu2024} mostram bom desempenho médio, mas pouco dizem sobre
+séries hidrológicas regionais com sazonalidade forte, memória longa e
+eventos extremos.
+
+Este trabalho investiga se esses modelos, recebendo \emph{apenas} o histórico de
+cota de cada estação, superam modelos ajustados localmente (LSTM e SARIMA) e
+referências ingênuas em Porto Velho, Humaitá e Manicoré, para horizontes de 7 a 90
+dias. As contribuições são: (i) a primeira comparação, no nosso conhecimento, de
+três modelos fundacionais recentes na previsão de cota do Madeira; (ii) um
+protocolo pré-registrado com oito janelas anuais de teste e seleção de
+configurações isolada do teste; (iii) uma avaliação estatística pontual e
+probabilística que controla autocorrelação e multiplicidade; e (iv) código e
+previsões reprodutíveis. O resultado central é que a vantagem média dos melhores
+modelos fundacionais é consistente, mas sua superioridade estatística sobre a LSTM
+local só se sustenta no horizonte mais curto.
+
+\section{Trabalhos relacionados}
+
+\textbf{Aprendizado profundo em hidrologia.} A LSTM~\cite{hochreiter1997}
+consolidou-se na modelagem chuva--vazão~\cite{kratzert2018} e no aprendizado
+regional com grandes amostras de bacias~\cite{kratzert2019}; sistemas globais de
+previsão de cheias combinam essas redes com forçantes
+meteorológicas~\cite{nearing2024}. Shen~\cite{shen2018} discute oportunidades e
+limites dessas técnicas em recursos hídricos. No Madeira, Silva
+et~al.~\cite{silva2021} preveem vazão com um conjunto de LSTMs alimentado por
+tributários. Aqui o alvo é a cota, sem covariáveis nem estações vizinhas, o que
+define um cenário controlado para medir o que o histórico local, sozinho, permite
+prever.
+
+\textbf{Modelos fundacionais.} Após o Transformer~\cite{vaswani2017} e a
+representação por segmentos do PatchTST~\cite{nie2023}, o TimesFM introduziu um
+decodificador pré-treinado em séries reais e sintéticas~\cite{das2024}; a versão
+3.0 é a usada aqui~\cite{jain2026}. O Chronos tokeniza valores e trata a previsão
+como modelagem de linguagem~\cite{ansari2024}; o Chronos-2 estende-o a contextos
+multivariados e covariáveis~\cite{ansari2025}. O Moirai propôs treinamento
+universal entre frequências~\cite{woo2024}, e o Moirai 2.0 adota um decodificador
+mais compacto com perda quantílica~\cite{liu2025moirai2}. Os três produzem
+quantis, o que permite avaliar a incerteza e não só o ponto.
+
+\textbf{Avaliação de previsões.} Comparações justas exigem origens fora da
+amostra e reajustes sem vazamento~\cite{tashman2000,hyndman2021}, além de
+inferência que respeite a dependência entre erros. O teste de
+Diebold--Mariano~\cite{diebold1995} com correção para amostras
+pequenas~\cite{harvey1997}, o \textit{Model Confidence Set}
+(MCS)~\cite{hansen2011} e a comparação por postos de Friedman--Nemenyi~\cite{demsar2006}
+são ferramentas consolidadas, mas raramente combinadas em avaliações de modelos
+fundacionais aplicados a séries hidrológicas.
+
+\section{Dados}
+
+Usamos as cotas diárias consistidas (nível de consistência 2) do
+Hidroweb~\cite{ana2026} de 1991 a 2023 para Porto Velho (15400000), Humaitá
+(15630000) e Manicoré (15700000), em centímetros~\cite{ana2012}; cada estação tem
+sua própria referência de nível. Porto Velho e Manicoré não têm falhas. Humaitá tem
+21 dias faltantes em 2014: 16 foram preenchidos com a estação vizinha Santo
+Antônio (15629000) e 5 por interpolação linear. Esses valores reconstruídos
+podem compor históricos de entrada, mas nunca são alvos de avaliação: na seleção
+são mascarados e o protocolo verifica que o teste contém apenas valores observados.
+
+\section{Protocolo experimental}
+
+\subsection{Desenho temporal}
+
+O protocolo foi registrado (documento e configuração versionados) antes de
+qualquer previsão de teste. Cada previsão parte de uma origem $t$, usa apenas
+observações até $t$ e produz a trajetória $\hat y_{t+1|t},\dots,\hat y_{t+90|t}$;
+os horizontes principais são $h\in\{7,15,30,60,90\}$ e as origens avançam sete
+dias~\cite{tashman2000}.
+
+\textbf{Seleção.} Os candidatos são ajustados com dados de 1991--2010 e escolhidos
+pelo menor MAE médio nos cinco horizontes em 249 origens com alvos em
+2011--2015. O teste não participa da seleção.
+
+\textbf{Teste.} São 405 origens, de 31/12/2015 a 28/09/2023, divididas em oito
+janelas anuais. Antes de cada janela $w$ (ano $2016+w$) os modelos locais são
+reajustados com todos os dados até 31 de dezembro do ano anterior, mantendo a
+configuração selecionada; na LSTM, cada semente usa o número de épocas escolhido
+na validação. Dentro da janela, todos os modelos recebem os históricos
+atualizados até cada origem. Os modelos fundacionais não têm pesos ajustados;
+apenas o comprimento de contexto é selecionado.
+
+\subsection{Modelos}
+
+\textbf{Fundacionais.} TimesFM 3.0, Chronos-2 e Moirai 2.0-R-small, com
+\textit{checkpoints} fixados por revisão, recebem só a cota da estação. Avaliamos
+contextos $L\in\{365, 730, 1460, 2920\}$ dias; os quantis $0{,}1,\dots,0{,}9$ são
+os nativos de cada modelo e a mediana é a previsão pontual.
+
+\textbf{LSTM.} Uma rede por estação, com uma camada LSTM e saída linear que
+produz os 90 passos $\times$ 9 quantis, treinada com perda \textit{pinball}
+média. A grade combina $L\in\{90,365,730\}$ e $U\in\{32,64\}$ unidades, com
+sementes 17, 42 e 123, Adam ($10^{-3}$), lotes de 64, até 60 épocas e parada
+antecipada (paciência 8) pelo MAE de validação; a normalização usa apenas o
+período de ajuste. As métricas são médias entre sementes.
+
+\textbf{SARIMA.} Família SARIMA$(p,d,q)(0,1,0)_{365}$ ajustada à diferença anual
+$w_t=y_t-y_{t-365}$, com seis ordens candidatas, previsão reconstruída com cotas
+conhecidas na origem e quantis gaussianos.
+
+\textbf{Referências ingênuas.} Persistência ($\hat y_{t+h|t}=y_t$) e sazonal
+ingênuo ($\hat y_{t+h|t}=y_{t+h-365}$), com quantis dados pelos quantis empíricos
+dos resíduos por horizonte no período de ajuste.
+
+A Tabela~\ref{tab:config} resume as configurações selecionadas. Os três
+fundacionais preferiram o maior contexto avaliado em quase todas as estações.
+
+\begin{table}[t]
+\centering
+\caption{Configurações selecionadas na validação. $L$: contexto (dias); $U$:
+unidades LSTM; ép.: épocas por semente (17/42/123).}
+\label{tab:config}
+\footnotesize
+\input{tables/configurations.tex}
+\end{table}
+
+\subsection{Métricas}
+
+O critério principal é o erro absoluto no dia exato $h$,
+$\mathrm{MAE}_h=\frac1T\sum_t |y_{t+h}-\hat y_{t+h|t}|$, apenas sobre alvos
+observados. Para a previsão probabilística, usamos o CRPS~\cite{gneiting2007}
+aproximado pela perda \textit{pinball} média nos nove quantis,
+$\mathrm{CRPS}\approx\frac{2}{9}\sum_{\tau}\rho_\tau(y-\hat q_\tau)$, e a
+cobertura empírica do intervalo central de 80\% ($[\hat q_{0,1},\hat q_{0,9}]$).
+Ambas as perdas estão em centímetros.
+
+\subsection{Avaliação estatística}
+\label{sec:stats}
+
+As perdas por origem formam séries autocorrelacionadas: trajetórias de 90 dias a
+partir de origens semanais se sobrepõem e o regime hidrológico persiste por meses.
+O plano estatístico, fixado no pré-registro, trata isso em quatro camadas.
+
+\textbf{Contrastes pareados.} Para cada estação $s$, horizonte $h$ e par de
+modelos $(A,B)$, testamos $H_0\!:\mathbb{E}[d_t]=0$, com
+$d_t=L_{A,t}-L_{B,t}$, pelo teste de Diebold--Mariano~\cite{diebold1995}. A
+variância de longo prazo é estimada com núcleo de Bartlett~\cite{newey1987} e
+defasagem $\ell=\max(\lceil h/7\rceil-1,\ \lfloor4(n/100)^{2/9}\rfloor)$, que
+cobre a sobreposição das trajetórias e a autocorrelação residual ($\ell=5$ a 12
+com $n=405$). Aplicamos a correção de Harvey--Leybourne--Newbold e a distribuição
+$t_{n-1}$~\cite{harvey1997}. A família pré-especificada tem 12 contrastes (cada
+fundacional contra LSTM, SARIMA e sazonal ingênuo, e os fundacionais entre si)
+em 3 estações e 5 horizontes, totalizando 180 testes por perda (MAE e CRPS),
+corrigidos por Holm~\cite{holm1979} a $\alpha=0{,}05$.
+
+\textbf{Intervalos.} Intervalos de 95\% para $\bar d$ e para a redução relativa
+$1-\bar L_A/\bar L_B$ vêm de \textit{bootstrap} circular em blocos~\cite{politis1992,kunsch1989}
+com 10.000 reamostragens e blocos de 13 origens (um trimestre); blocos de 7 e 26
+avaliam a sensibilidade. \textbf{Critério de superioridade:} $A$ é declarado
+superior a $B$ somente se o teste DM for significativo após Holm \emph{e} o
+intervalo \textit{bootstrap} excluir o zero.
+
+\textbf{Conjunto de melhores modelos.} Para cada estação e horizonte, o
+MCS~\cite{hansen2011} com estatística $T_{\max}$, o mesmo \textit{bootstrap} em
+blocos e $\alpha=0{,}10$ identifica os modelos que não podem ser descartados
+como piores que o melhor.
+
+\textbf{Ranking global.} O teste de Friedman com pós-teste de
+Nemenyi~\cite{demsar2006} compara os postos médios dos sete modelos em 120 blocos
+(3 estações $\times$ 8 janelas $\times$ 5 horizontes), tratando as janelas anuais como
+réplicas aproximadamente independentes. As análises por ano, fase hidrológica e
+extremos são descritivas.
+
+\section{Resultados}
+
+\subsection{Acurácia pontual e probabilística}
+
+A Tabela~\ref{tab:mae} e a Figura~\ref{fig:horizon} mostram o MAE no teste. O
+TimesFM tem o menor erro em 13 das 15 combinações de estação e horizonte e o
+Chronos-2 nas outras duas (Manicoré a 60 e 90 dias). A LSTM é a melhor
+alternativa local e supera o SARIMA em quase todos os casos, exceto em Porto Velho
+a 90 dias. O Moirai é competitivo a 7 dias, mas seu erro cresce rapidamente e
+supera o da LSTM a partir de 15--30 dias. A persistência só é razoável no
+horizonte mais curto, e o sazonal ingênuo, com erro quase constante de
+150--175~cm, é superado por todos os demais modelos até 60 dias; a 90 dias, só o
+Moirai fica acima dele.
+
+\begin{table}[t]
+\centering
+\caption{MAE (cm) no teste (2016--2023, 405 origens). Negrito: menor valor da
+linha. Sublinhado: modelo no MCS de 90\%. $^\dagger$: superior à LSTM pelo
+critério pré-registrado (DM-HLN com Holm e IC \textit{bootstrap} sem o zero).}
+\label{tab:mae}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\input{tables/point_mae.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/horizon_mae_crps.pdf}
+\caption{MAE e CRPS por horizonte. A persistência ultrapassa o limite do eixo a
+partir de 30 dias (até 588~cm).}
+\label{fig:horizon}
+\end{figure}
+
+O CRPS reproduz essa ordem (Tabela~\ref{tab:prob}). Os intervalos de 80\% dos
+fundacionais têm cobertura média de 0,77 (TimesFM e Chronos-2) e 0,75 (Moirai),
+próxima da nominal, com largura média de cerca de 2,5~m para TimesFM e Chronos-2.
+A LSTM quantílica tem intervalos de largura semelhante, mas subcobre em horizontes
+longos (0,57 em Porto Velho a 90 dias), e o SARIMA, com quantis gaussianos,
+subcobre em Manicoré (0,52 a 90 dias), o que indica caudas e assimetria mal
+representadas.
+
+\begin{table}[t]
+\centering
+\caption{CRPS (cm) e, entre parênteses, cobertura (\%) do intervalo central de
+80\%. Negrito: menor CRPS da linha.}
+\label{tab:prob}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\input{tables/probabilistic.tex}
+\end{table}
+
+\subsection{Evidência estatística}
+
+O teste de Friedman rejeita a igualdade dos sete modelos
+($\chi^2_F=499{,}2$, $p<10^{-100}$). No diagrama de diferença crítica
+(Figura~\ref{fig:cd}), TimesFM (posto médio 1,70) e Chronos-2 (2,09) formam o
+grupo de topo, sem diferença significativa entre si; a LSTM (3,18) fica isolada
+abaixo deles, e Moirai (4,15) e SARIMA (4,59) formam o grupo seguinte.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/critical_difference.pdf}
+\caption{Postos médios de Friedman (MAE; 120 blocos estação $\times$ janela
+$\times$ horizonte) e diferença crítica de Nemenyi ($\alpha=0{,}05$). Barras
+pretas ligam modelos sem diferença significativa.}
+\label{fig:cd}
+\end{figure}
+
+A Tabela~\ref{tab:contrasts} resume os 180 contrastes pareados por perda. TimesFM
+e Chronos-2 são superiores ao SARIMA em 12 e 14 das 15 combinações e ao sazonal
+ingênuo em 12; nenhum contrário ocorre. Entre TimesFM e Chronos-2 não há
+diferença declarada em nenhuma combinação. Contra a LSTM, porém, ambos só são
+superiores a 7 dias, nas três estações; no CRPS, também em Porto Velho a 60 dias.
+O Moirai é inferior à LSTM em Manicoré a 90 dias e ao SARIMA em Porto Velho a 90
+dias. Os resultados são idênticos com blocos de 7, 13 e 26 origens.
+
+\begin{table}[t]
+\centering
+\caption{Número de combinações estação $\times$ horizonte (de 15) em que $A$ ou $B$
+é superior pelo critério pré-registrado. Última coluna: superioridade de $A$ no
+MAE com blocos de 7/13/26 origens.}
+\label{tab:contrasts}
+\footnotesize
+\input{tables/contrasts.tex}
+\end{table}
+
+A Figura~\ref{fig:rel} explica o resultado contra a LSTM. A redução média do MAE
+pelo TimesFM varia de 0,9\% (Manicoré, 60 dias) a 25,8\% (Porto Velho, 90 dias), e
+os intervalos \textit{bootstrap} pontuais excluem o zero em 9 dos 12 casos acima
+de 7 dias. Em Porto Velho, por exemplo, o ganho a 60 dias é de 22,7\% (IC 95\%:
+9,7\% a 34,1\%; $p=0{,}001$ sem correção). Esses efeitos, entretanto, não
+sobrevivem à correção de Holm sobre 180 testes (menor $p$ ajustado: 0,10). Em
+horizontes longos, a autocorrelação das perdas reduz o número efetivo de
+observações independentes, de modo que oito anos de teste não bastam para
+confirmar ganhos dessa magnitude com controle de multiplicidade. A evidência,
+portanto, é de vantagem provável, mas não confirmada, sobre a LSTM a partir de
+15 dias.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/relative_vs_lstm.pdf}
+\caption{Redução relativa do MAE de cada fundacional em relação à LSTM, com IC
+\textit{bootstrap} de 95\% (blocos de 13). Marcadores cheios: superior pelo
+critério pré-registrado; vazios: não declarado.}
+\label{fig:rel}
+\end{figure}
+
+O MCS converge para o mesmo quadro: o TimesFM permanece no conjunto dos melhores
+em todas as 15 combinações (MAE e CRPS), o Chronos-2 em 11 (MAE) e 10 (CRPS), a
+LSTM em 5 e 4, e o Moirai em apenas uma; SARIMA e as referências ingênuas são
+sempre excluídos.
+
+\subsection{Heterogeneidade temporal e hidrológica}
+
+A ordenação muda entre anos (Figura~\ref{fig:annual}). A 30 dias, o menor MAE
+nas 24 combinações estação $\times$ janela coube ao TimesFM em 10, ao Chronos-2
+em 7 e à LSTM em 7, incluindo a janela de 2023 em Humaitá e Manicoré (57,5 e
+60,6~cm, contra 61,9 e 63,3~cm do TimesFM). O SARIMA tem os maiores erros em
+2021--2022, anos de cheias acima da média, quando a série se afasta do padrão
+sazonal ajustado.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/annual_mae.pdf}
+\caption{MAE a 30 dias por janela anual de teste (média de três sementes na LSTM).}
+\label{fig:annual}
+\end{figure}
+
+Por fase climatológica e extremos (Tabela~\ref{tab:strata}), os maiores erros
+ocorrem na enchente, quando a subida depende de chuvas ainda não observadas. O
+contraste mais nítido está nos extremos baixos: TimesFM (60,9~cm) e Moirai
+(61,1~cm) erram cerca de 30~cm menos que LSTM e SARIMA. Ainda assim, nenhum
+modelo antecipou a magnitude da seca de 2023. Na origem de 17/08/2023 em Manicoré,
+definida por regra fixa como a origem cujo alvo a 60 dias tem a menor cota, a cota
+observada a 60 dias foi 11,34~m, enquanto as medianas previstas ficaram entre
+12,32~m (SARIMA) e 13,21~m (TimesFM), e apenas o SARIMA incluiu o valor
+observado no intervalo de 80\% (Figura~\ref{fig:case}).
+
+\begin{table}[t]
+\centering
+\caption{MAE (cm) a 30 dias por fase climatológica e extremos (P10/P90 da
+série de referência até 2015), agregando as três estações; $n$: alvos.}
+\label{tab:strata}
+\footnotesize
+\input{tables/strata.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/case_2023.pdf}
+\caption{Previsões a partir de 17/08/2023 em Manicoré (linha tracejada),
+durante a seca de 2023.}
+\label{fig:case}
+\end{figure}
+
+\section{Discussão e ameaças à validade}
+
+\textbf{Interpretação.} Dois modelos fundacionais, sem nenhum treinamento na
+bacia, igualam ou superam uma LSTM ajustada por estação e superam com folga o
+SARIMA, com quantis mais bem calibrados. O custo também difere: a inferência dos
+fundacionais em todo o protocolo levou de 2 a 6~min em CPU, contra cerca de 3~h de
+treinamento da LSTM. Por outro lado, o ganho sobre a LSTM só é confirmado no
+horizonte de 7 dias, e o Moirai 2.0-small mostra que ``fundacional'' não implica
+bom desempenho em horizontes longos.
+
+\textbf{Validade interna.} A seleção usou apenas 2011--2015 e o protocolo foi
+registrado antes do teste. Entretanto, os autores tiveram contato prévio com
+parte do período de teste em análises exploratórias; o desenho multi-janela
+reduz, mas não elimina, esse viés. Os três fundacionais escolheram o maior contexto da
+grade, que pode não ser o ótimo, e a grade da LSTM é pequena, com três sementes.
+A variação entre sementes da LSTM tem desvio-padrão mediano de 2,2~cm no MAE e não
+é incorporada aos testes.
+
+\textbf{Pré-treinamento.} As descrições públicas dos corpora de
+TimesFM~2.5, Chronos-2 e Moirai 2.0 (dados reais de domínios como energia,
+transporte, web e clima, além de séries sintéticas) não citam dados da ANA ou do
+Madeira; a única série fluvial identificada é a vazão diária do Rio Saugeen
+(Canadá). O corpus do TimesFM~3.0 não está documentado em detalhe, e o
+pré-treinamento pode conter dados posteriores a 2016, de modo que contaminação ou
+vantagem temporal não podem ser excluídas.
+
+\textbf{Validade externa.} São três estações correlacionadas de uma mesma bacia e
+oito anos de teste. As análises por fase e extremo são retrospectivas e não
+avaliam alertas. O cenário univariado exclui chuva e propagação entre estações,
+que tenderiam a beneficiar sobretudo os horizontes longos.
+
+\section{Conclusão}
+
+Em um protocolo pré-registrado com 405 origens e oito janelas anuais, TimesFM 3.0
+e Chronos-2 usados \textit{zero-shot} foram os melhores modelos na previsão
+univariada de cota do Madeira entre 7 e 90 dias, superando o SARIMA e as
+referências ingênuas com significância e produzindo intervalos mais bem
+calibrados. A superioridade sobre a LSTM local, porém, só se confirmou a 7 dias;
+os ganhos médios de até 26\% em horizontes longos não resistiram ao controle de
+multiplicidade. Ao separar vantagem média de evidência estatística, a avaliação
+mostra que a escolha do teste e da família de contrastes é parte central da
+conclusão. Como continuidade, propomos um teste prospectivo com dados de
+2024--2026, a inclusão de covariáveis de chuva e estações a montante, o ajuste fino
+dos fundacionais e a avaliação orientada a eventos extremos.
+
+\bibliographystyle{sbc}
+\bibliography{references}
+
+\end{document}

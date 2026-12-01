@@ -8,10 +8,10 @@ horizontes de 7 a 90 dias. O projeto alimenta um artigo para o ENIAC (template S
 ## Estrutura
 
 ```
-configs/            protocolos executáveis (v1 = reprodução, v2 = backtest anual)
+configs/            protocolo executável (v2.toml: backtest anual)
 data/raw/           arquivos originais da ANA (Hidroweb)
 data/processed/     séries diárias preparadas (com origem de cada valor)
-docs/               protocolo v1 (histórico) e pré-registro do v2
+docs/               pré-registro do protocolo
 src/madeira/
   data.py           leitura ANA e reconstrução de Humaitá
   config.py         carga/validação dos TOML
@@ -19,11 +19,11 @@ src/madeira/
   runner.py         seleção na validação + teste com reajuste por janela
   models/           persistência, sazonal ingênuo, SARIMA, LSTM, TimesFM, Chronos, Moirai
   evaluation/       métricas pontuais/probabilísticas, DM-HLN, Holm, MCS, Friedman
-  legacy.py         teste de regressão contra o v1 original
+  reporting/        figuras (PDF) e tabelas (LaTeX) do artigo
 tests/              testes com dados sintéticos
 notebooks/          exploração inicial (histórico)
-article/            rascunho do artigo v1 (será substituído por paper/)
-results/            saídas (não versionadas); results/legacy_v1 = v1 original
+paper/              artigo ENIAC (template SBC oficial 2024); figures/ e tables/ são gerados
+results/            saídas (não versionadas)
 ```
 
 ## Ambientes
@@ -48,6 +48,8 @@ madeira prepare-data --config configs/v2.toml
 madeira run --config configs/v2.toml --model persistence seasonal_naive sarima timesfm chronos lstm
 .venv-moirai/bin/madeira run --config configs/v2.toml --model moirai
 madeira evaluate --config configs/v2.toml
+madeira report --config configs/v2.toml      # gera paper/figures, paper/tables, paper/evidence.json
+(cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main)
 pytest
 ```
 
@@ -59,5 +61,3 @@ protocolo, a especificação do modelo e o código não mudarem. Defina
 
 - Cada execução grava `manifest.json` com hashes das entradas, da configuração e
   do código, o `protocol_id`, as versões dos pacotes e os checkpoints resolvidos.
-- `madeira compare-legacy --model persistence sarima timesfm` confirma que o
-  código novo reproduz exatamente as previsões do v1 (tag git `v1-final`).

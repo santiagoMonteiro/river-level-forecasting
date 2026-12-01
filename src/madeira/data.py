@@ -1,6 +1,6 @@
 """Leitura dos arquivos de cota da ANA (Hidroweb) e preparação das séries diárias.
 
-Regras (idênticas ao v1):
+Regras:
 - Somente registros com NivelConsistencia == 2 (consistidos).
 - Humaitá: lacunas preenchidas primeiro com a estação doadora Santo Antônio
   (sem correção de referência de nível) e, depois, interpolação linear interna.
