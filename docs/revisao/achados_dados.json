@@ -1,0 +1,220 @@
+{
+  "1.1_1.2_cobertura_consistencia": {
+    "humaita": {
+      "codigo": "15630000",
+      "nivel2_inicio": "1931-03-01",
+      "nivel2_fim": "2023-12-31",
+      "nivel1_inicio": "1931-03-01",
+      "nivel1_fim": "2026-06-24",
+      "nivel1_dias_pos_2023": 882,
+      "nivel2_dias_pos_2023": 0,
+      "nivel2_dias_2022": 365,
+      "nivel2_dias_2023": 365,
+      "nivel1_sobrepoe_nivel2": 26626
+    },
+    "manicore": {
+      "codigo": "15700000",
+      "nivel2_inicio": "1967-04-24",
+      "nivel2_fim": "2023-12-31",
+      "nivel1_inicio": "1967-04-24",
+      "nivel1_fim": "2026-06-30",
+      "nivel1_dias_pos_2023": 912,
+      "nivel2_dias_pos_2023": 0,
+      "nivel2_dias_2022": 365,
+      "nivel2_dias_2023": 365,
+      "nivel1_sobrepoe_nivel2": 19775
+    },
+    "porto_velho": {
+      "codigo": "15400000",
+      "nivel2_inicio": "1967-04-10",
+      "nivel2_fim": "2023-12-31",
+      "nivel1_inicio": "1967-04-10",
+      "nivel1_fim": "2026-06-30",
+      "nivel1_dias_pos_2023": 903,
+      "nivel2_dias_pos_2023": 0,
+      "nivel2_dias_2022": 365,
+      "nivel2_dias_2023": 365,
+      "nivel1_sobrepoe_nivel2": 20709
+    }
+  },
+  "1.4_equivalencia_doadora": {
+    "dias_sobrepostos": 3210,
+    "inicio_sobreposicao": "2011-02-26",
+    "fim_sobreposicao": "2019-12-31",
+    "pearson_nivel": 0.9997099009508611,
+    "pearson_variacao": 0.956106085201111,
+    "dif_media_cm": -0.35887850467289717,
+    "dif_desvio_cm": 11.224119456615925,
+    "dif_mediana_cm": 0.0,
+    "dif_p05_cm": -18.0,
+    "dif_p95_cm": 12.0,
+    "dif_abs_media_cm": 5.606853582554517,
+    "dif_media_antes_da_lacuna_cm": 0.6424825174825175,
+    "dias_antes_da_lacuna": 1144,
+    "dif_media_2014_cm": -0.5959302325581395,
+    "dias_sobrepostos_2014": 344,
+    "correlacao_cruzada_variacao": {
+      "-7": 0.14873326497747671,
+      "-6": 0.1627765689345518,
+      "-5": 0.1891681349362765,
+      "-4": 0.25268044218254104,
+      "-3": 0.36595594486846855,
+      "-2": 0.5562162145674145,
+      "-1": 0.7962830528851965,
+      "0": 0.956106085201111,
+      "1": 0.8006796033841047,
+      "2": 0.565169866174881,
+      "3": 0.3811961017941623,
+      "4": 0.2607306486267891,
+      "5": 0.18772749029585215,
+      "6": 0.16053643134274773,
+      "7": 0.1466810218178092
+    },
+    "melhor_defasagem": 0
+  },
+  "1.3_fontes_da_serie_final": {
+    "observed": 12032,
+    "donor": 16,
+    "interpolated": 5
+  },
+  "1.6_alcance_do_contexto": {
+    "contexto_max": 2920,
+    "n_origens_teste": 405,
+    "primeira_origem": "2015-12-31",
+    "ultima_origem": "2023-09-28",
+    "origens_com_2014_no_contexto": 333,
+    "ultima_origem_com_2014": "2022-05-12",
+    "fracao_origens_afetadas": 0.822
+  },
+  "1.7_saltos_de_referencia": {
+    "humaita": {
+      "limite_cm": 150,
+      "n_variacoes_acima": 1,
+      "maior_variacao_cm": 156.0,
+      "data_maior_variacao": "1992-08-28",
+      "exemplos": [
+        {
+          "data": "1992-08-28",
+          "delta_cm": 156.0
+        }
+      ],
+      "amplitude_anual_mediana_m": 13.06,
+      "minimo_m": 8.94,
+      "maximo_m": 25.63,
+      "media_m": 16.449890292553192
+    },
+    "manicore": {
+      "limite_cm": 150,
+      "n_variacoes_acima": 0,
+      "maior_variacao_cm": 101.0,
+      "data_maior_variacao": "1992-08-01",
+      "exemplos": [],
+      "amplitude_anual_mediana_m": 13.36,
+      "minimo_m": 10.37,
+      "maximo_m": 28.87,
+      "media_m": 18.979008545590307
+    },
+    "porto_velho": {
+      "limite_cm": 150,
+      "n_variacoes_acima": 3,
+      "maior_variacao_cm": 176.0,
+      "data_maior_variacao": "2015-12-06",
+      "exemplos": [
+        {
+          "data": "1992-08-27",
+          "delta_cm": 166.0
+        },
+        {
+          "data": "2007-10-21",
+          "delta_cm": 162.0
+        },
+        {
+          "data": "2015-12-06",
+          "delta_cm": 176.0
+        }
+      ],
+      "amplitude_anual_mediana_m": 13.33,
+      "minimo_m": 1.12,
+      "maximo_m": 19.69,
+      "media_m": 9.349122210238114
+    }
+  },
+  "1.9_amplitude_anual": {
+    "humaita": {
+      "mediana_m": 13.06,
+      "min_m": 11.41,
+      "max_m": 14.32
+    },
+    "manicore": {
+      "mediana_m": 13.36,
+      "min_m": 11.97,
+      "max_m": 15.54
+    },
+    "porto_velho": {
+      "mediana_m": 13.33,
+      "min_m": 11.13,
+      "max_m": 15.61
+    }
+  },
+  "1.8_deriva_bissexto": [
+    {
+      "horizonte": 7,
+      "erro_medio_dias": 0.25679012345679014,
+      "erro_min_dias": 0,
+      "erro_max_dias": 1,
+      "fracao_desalinhada": 0.257
+    },
+    {
+      "horizonte": 15,
+      "erro_medio_dias": 0.25679012345679014,
+      "erro_min_dias": 0,
+      "erro_max_dias": 1,
+      "fracao_desalinhada": 0.257
+    },
+    {
+      "horizonte": 30,
+      "erro_medio_dias": 0.25925925925925924,
+      "erro_min_dias": 0,
+      "erro_max_dias": 1,
+      "fracao_desalinhada": 0.259
+    },
+    {
+      "horizonte": 60,
+      "erro_medio_dias": 0.25925925925925924,
+      "erro_min_dias": 0,
+      "erro_max_dias": 1,
+      "fracao_desalinhada": 0.259
+    },
+    {
+      "horizonte": 90,
+      "erro_medio_dias": 0.24691358024691357,
+      "erro_min_dias": 0,
+      "erro_max_dias": 1,
+      "fracao_desalinhada": 0.247
+    }
+  ],
+  "2.1_2.2_origens": {
+    "n_origens_teste": 405,
+    "primeira_origem_teste": "2015-12-31",
+    "ultima_origem_teste": "2023-09-28",
+    "n_origens_selecao": 249,
+    "primeira_origem_selecao": "2010-12-31",
+    "ultima_origem_selecao": "2015-10-02",
+    "primeiro_alvo_selecao": "2011-01-01",
+    "ultimo_alvo_selecao": "2015-12-31",
+    "janela_da_primeira_origem": {
+      "indice": 0,
+      "fit_end": "2015-12-31"
+    },
+    "origens_por_janela": {
+      "2015-12-31": 53,
+      "2016-12-31": 52,
+      "2017-12-31": 52,
+      "2018-12-31": 52,
+      "2019-12-31": 52,
+      "2020-12-31": 53,
+      "2021-12-31": 52,
+      "2022-12-31": 39
+    }
+  }
+}

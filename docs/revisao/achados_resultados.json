@@ -1,0 +1,380 @@
+{
+  "6.1_modelos_piores_que_o_sazonal_ingenuo": {
+    "7": {
+      "porto_velho": [],
+      "humaita": [],
+      "manicore": []
+    },
+    "15": {
+      "porto_velho": [],
+      "humaita": [],
+      "manicore": []
+    },
+    "30": {
+      "porto_velho": [
+        "persistence"
+      ],
+      "humaita": [
+        "persistence"
+      ],
+      "manicore": [
+        "persistence"
+      ]
+    },
+    "60": {
+      "porto_velho": [
+        "persistence"
+      ],
+      "humaita": [
+        "persistence"
+      ],
+      "manicore": [
+        "persistence"
+      ]
+    },
+    "90": {
+      "porto_velho": [
+        "moirai",
+        "persistence"
+      ],
+      "humaita": [
+        "moirai",
+        "persistence"
+      ],
+      "manicore": [
+        "moirai",
+        "persistence",
+        "sarima"
+      ]
+    }
+  },
+  "6.2_tabela3": {
+    "horizontes_impressos": [
+      "7",
+      "30",
+      "90"
+    ],
+    "horizontes_do_protocolo": [
+      "7",
+      "15",
+      "30",
+      "60",
+      "90"
+    ],
+    "sazonal_ingenuo_na_tabela": false
+  },
+  "4.3_cobertura_media": {
+    "chronos": {
+      "media_15_combinacoes": 0.767,
+      "media_9_celulas_tabela3": 0.761,
+      "min": 0.709,
+      "max": 0.805
+    },
+    "lstm": {
+      "media_15_combinacoes": 0.709,
+      "media_9_celulas_tabela3": 0.709,
+      "min": 0.573,
+      "max": 0.774
+    },
+    "moirai": {
+      "media_15_combinacoes": 0.747,
+      "media_9_celulas_tabela3": 0.721,
+      "min": 0.627,
+      "max": 0.832
+    },
+    "persistence": {
+      "media_15_combinacoes": 0.753,
+      "media_9_celulas_tabela3": 0.749,
+      "min": 0.689,
+      "max": 0.805
+    },
+    "sarima": {
+      "media_15_combinacoes": 0.688,
+      "media_9_celulas_tabela3": 0.679,
+      "min": 0.519,
+      "max": 0.78
+    },
+    "seasonal_naive": {
+      "media_15_combinacoes": 0.755,
+      "media_9_celulas_tabela3": 0.755,
+      "min": 0.733,
+      "max": 0.783
+    },
+    "timesfm": {
+      "media_15_combinacoes": 0.775,
+      "media_9_celulas_tabela3": 0.769,
+      "min": 0.731,
+      "max": 0.815
+    }
+  },
+  "5.4_5.5_contra_lstm": {
+    "timesfm": {
+      "n_superior_de_15": 3,
+      "n_combinacoes_acima_de_7_dias": 12,
+      "ic_inclui_zero_acima_de_7_dias": [
+        "manicore h30",
+        "manicore h60",
+        "manicore h90"
+      ],
+      "menor_p_holm": 0.0,
+      "maior_p_holm": 1.0
+    },
+    "chronos": {
+      "n_superior_de_15": 3,
+      "n_combinacoes_acima_de_7_dias": 12,
+      "ic_inclui_zero_acima_de_7_dias": [
+        "humaita h15",
+        "humaita h30",
+        "humaita h60",
+        "humaita h90",
+        "manicore h15",
+        "manicore h30",
+        "manicore h60",
+        "manicore h90"
+      ],
+      "menor_p_holm": 0.002,
+      "maior_p_holm": 1.0
+    },
+    "moirai": {
+      "n_superior_de_15": 1,
+      "n_combinacoes_acima_de_7_dias": 12,
+      "ic_inclui_zero_acima_de_7_dias": [
+        "porto_velho h15",
+        "porto_velho h30",
+        "porto_velho h60",
+        "humaita h15",
+        "humaita h30",
+        "manicore h15",
+        "manicore h30"
+      ],
+      "menor_p_holm": 0.0216,
+      "maior_p_holm": 1.0
+    }
+  },
+  "5.4_discordancia_ic_vs_holm": {
+    "n_ic_exclui_zero_mas_holm_nao_confirma": 18,
+    "casos": [
+      {
+        "modelo": "timesfm",
+        "estacao": "porto_velho",
+        "horizonte": 60,
+        "ganho": 0.227,
+        "ci": [
+          0.097,
+          0.341
+        ],
+        "p_holm": 0.1014682743870169
+      },
+      {
+        "modelo": "chronos",
+        "estacao": "porto_velho",
+        "horizonte": 60,
+        "ganho": 0.206,
+        "ci": [
+          0.088,
+          0.313
+        ],
+        "p_holm": 0.1387034579584034
+      },
+      {
+        "modelo": "moirai",
+        "estacao": "manicore",
+        "horizonte": 7,
+        "ganho": 0.108,
+        "ci": [
+          0.047,
+          0.165
+        ],
+        "p_holm": 0.142399957769536
+      },
+      {
+        "modelo": "timesfm",
+        "estacao": "porto_velho",
+        "horizonte": 30,
+        "ganho": 0.138,
+        "ci": [
+          0.046,
+          0.221
+        ],
+        "p_holm": 0.1695059751126937
+      },
+      {
+        "modelo": "timesfm",
+        "estacao": "porto_velho",
+        "horizonte": 90,
+        "ganho": 0.258,
+        "ci": [
+          0.106,
+          0.386
+        ],
+        "p_holm": 0.2920235640063235
+      },
+      {
+        "modelo": "timesfm",
+        "estacao": "porto_velho",
+        "horizonte": 15,
+        "ganho": 0.082,
+        "ci": [
+          0.031,
+          0.131
+        ],
+        "p_holm": 0.2993977740918373
+      },
+      {
+        "modelo": "chronos",
+        "estacao": "porto_velho",
+        "horizonte": 90,
+        "ganho": 0.236,
+        "ci": [
+          0.092,
+          0.362
+        ],
+        "p_holm": 0.3382380976337106
+      },
+      {
+        "modelo": "moirai",
+        "estacao": "porto_velho",
+        "horizonte": 90,
+        "ganho": -0.396,
+        "ci": [
+          -0.738,
+          -0.124
+        ],
+        "p_holm": 0.3427092571210024
+      },
+      {
+        "modelo": "chronos",
+        "estacao": "porto_velho",
+        "horizonte": 30,
+        "ganho": 0.116,
+        "ci": [
+          0.033,
+          0.191
+        ],
+        "p_holm": 0.4260688584888991
+      },
+      {
+        "modelo": "moirai",
+        "estacao": "humaita",
+        "horizonte": 90,
+        "ganho": -0.334,
+        "ci": [
+          -0.632,
+          -0.091
+        ],
+        "p_holm": 0.4577108232706861
+      },
+      {
+        "modelo": "moirai",
+        "estacao": "manicore",
+        "horizonte": 60,
+        "ganho": -0.228,
+        "ci": [
+          -0.417,
+          -0.066
+        ],
+        "p_holm": 0.5753627012943446
+      },
+      {
+        "modelo": "timesfm",
+        "estacao": "humaita",
+        "horizonte": 15,
+        "ganho": 0.085,
+        "ci": [
+          0.021,
+          0.149
+        ],
+        "p_holm": 0.9345558076450532
+      }
+    ]
+  },
+  "5.6_contagens": {
+    "timesfm_vs_sarima": {
+      "superior_dm_holm_ic": 12,
+      "inverso": 0,
+      "vitorias_de_mae_de_15": 15,
+      "combinacoes_sem_vitoria_de_mae": []
+    },
+    "chronos_vs_sarima": {
+      "superior_dm_holm_ic": 14,
+      "inverso": 0,
+      "vitorias_de_mae_de_15": 15,
+      "combinacoes_sem_vitoria_de_mae": []
+    },
+    "timesfm_vs_chronos": {
+      "superior_dm_holm_ic": 0,
+      "inverso": 0,
+      "vitorias_de_mae_de_15": 13,
+      "combinacoes_sem_vitoria_de_mae": [
+        "manicore h60",
+        "manicore h90"
+      ]
+    },
+    "timesfm_vs_lstm": {
+      "superior_dm_holm_ic": 3,
+      "inverso": 0,
+      "vitorias_de_mae_de_15": 15,
+      "combinacoes_sem_vitoria_de_mae": []
+    },
+    "chronos_vs_lstm": {
+      "superior_dm_holm_ic": 3,
+      "inverso": 0,
+      "vitorias_de_mae_de_15": 15,
+      "combinacoes_sem_vitoria_de_mae": []
+    },
+    "timesfm_vs_moirai": {
+      "superior_dm_holm_ic": 12,
+      "inverso": 0,
+      "vitorias_de_mae_de_15": 15,
+      "combinacoes_sem_vitoria_de_mae": []
+    }
+  },
+  "5.9_friedman": {
+    "ranks": {
+      "persistence": 6.508,
+      "seasonal_naive": 5.775,
+      "sarima": 4.592,
+      "lstm": 3.183,
+      "timesfm": 1.7,
+      "chronos": 2.092,
+      "moirai": 4.15
+    },
+    "soma_dos_ranks": 28.0,
+    "soma_esperada_k7": 28.0,
+    "friedman_stat": 499.21,
+    "friedman_p": 1.2459416294089188e-104,
+    "cd_nemenyi": 0.822,
+    "n_blocos": 120,
+    "k": 7,
+    "cd_com_24_blocos": 1.839,
+    "cd_com_8_blocos": 3.185,
+    "diferenca_timesfm_chronos": 0.392
+  },
+  "5.10_mcs": {
+    "abs_error": {
+      "chronos": 11,
+      "lstm": 5,
+      "moirai": 1,
+      "timesfm": 15
+    },
+    "crps": {
+      "chronos": 10,
+      "lstm": 4,
+      "moirai": 1,
+      "timesfm": 15
+    }
+  },
+  "5.3_familia": {
+    "n_contrastes_total": 360,
+    "significativos_holm": 186,
+    "por_metrica": 180
+  },
+  "pendentes_exigem_results": [
+    "4.4 largura dos intervalos (width80) — está em evaluation/probabilistic_metrics.csv",
+    "4.5 cobertura por nível (cov_q*) — mesma tabela, já calculada pelo pipeline",
+    "6.3 n por estrato e regras P10/P90 — evaluation/stratified_metrics.csv e strata_rules.json",
+    "6.4 limites do intervalo no caso de 2023 — test_predictions.csv.gz do Manicoré",
+    "6.7 MAE por ano — evaluation/point_metrics_by_window.csv",
+    "7.1 custo por modelo — <modelo>/timings.csv"
+  ]
+}
